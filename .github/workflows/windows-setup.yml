@@ -1,0 +1,71 @@
+# When a release is published, turns every *-Windows.zip in it into a double-click *-Windows-Setup.exe.
+name: Windows Setup.exe
+on:
+  release: { types: [published] }
+  workflow_dispatch:
+    inputs: { tag: { description: Release tag, required: true } }
+permissions: { contents: write }
+jobs:
+  setup:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ inputs.tag || github.event.release.tag_name }}
+    defaults: { run: { shell: pwsh } }
+    steps:
+      - name: Get the zips
+        run: |
+          gh release download $env:TAG --pattern "*-Windows.zip" --dir zips
+          if (-not (Test-Path zips)) { exit 1 }
+      - name: Build, test and upload
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Null }
+          foreach ($z in Get-ChildItem zips\*.zip) {
+            $base = $z.BaseName; $name = ($base -replace '-Windows$','') -replace '-',' '
+            Expand-Archive $z.FullName "x\$base"
+            $vst = Get-ChildItem "x\$base" -Recurse -Directory -Filter VST3 | Select-Object -First 1
+            if (-not $vst) { throw "$base has no VST3 folder" }
+            $comps = @(); $files = @(); $i = 0
+            foreach ($p in Get-ChildItem $vst.FullName -Directory -Filter *.vst3) {
+              $i++
+              $comps += "Name: p$i; Description: ""$($p.BaseName)""; Types: full custom"
+              $files += "Source: ""$($p.FullName)\*""; DestDir: ""{commoncf64}\VST3\$($p.Name)""; Components: p$i; Flags: recursesubdirs ignoreversion"
+            }
+            @"
+          [Setup]
+          AppId=BTC-$base
+          AppName=$name
+          AppVersion=1.0
+          AppPublisher=Vyno.ai
+          DefaultDirName={autopf}\BTC Plugins\$name
+          DisableDirPage=yes
+          DisableProgramGroupPage=yes
+          ArchitecturesAllowed=x64compatible
+          ArchitecturesInstallIn64BitMode=x64compatible
+          Compression=lzma2
+          SolidCompression=yes
+          WizardStyle=modern
+          OutputDir=$PWD\out
+          OutputBaseFilename=$base-Setup
+          [Types]
+          Name: full; Description: "Everything"
+          Name: custom; Description: "Pick plugins"; Flags: iscustom
+          [Components]
+          $($comps -join "`n")
+          [Files]
+          $($files -join "`n")
+          "@ | Set-Content -Encoding utf8BOM setup.iss
+            & $iscc /Qp setup.iss; if ($LASTEXITCODE) { throw "Inno Setup failed" }
+            $exe = "out\$base-Setup.exe"
+            $r = Start-Process $exe '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait -PassThru
+            if ($r.ExitCode) { throw "Installer exited with $($r.ExitCode)" }
+            foreach ($p in Get-ChildItem $vst.FullName -Directory -Filter *.vst3) {
+              if (-not (Test-Path "$env:CommonProgramFiles\VST3\$($p.Name)\Contents\x86_64-win\$($p.Name)")) { throw "$($p.Name) was not installed" }
+            }
+            gh release upload $env:TAG $exe --clobber; if ($LASTEXITCODE) { throw "Upload failed" }
+            echo "$exe installs $i plugins"
+          }
