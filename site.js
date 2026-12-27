@@ -1,0 +1,19 @@
+// Which GitHub repository the downloads live in. Worked out from the address on github.io.
+const [OWNER, REPO] = location.hostname.endsWith('.github.io')
+  ? [location.hostname.split('.')[0], location.pathname.split('/')[1] || location.hostname]
+  : ['abmreal1', 'btc-plugins'];
+const GH = `https://github.com/${OWNER}/${REPO}`;
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const mb = n => n >= 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`;
+
+// Best Mac file and best Windows file out of everything uploaded to a release.
+function pick(assets) {
+  const by = re => assets.find(a => re.test(a.name));
+  return { mac: by(/\.pkg$/i) || by(/\.dmg$/i) || by(/mac.*\.zip$/i), win: by(/\.exe$/i) || by(/\.msi$/i) || by(/win.*\.zip$/i) };
+}
+async function releases() {
+  const r = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/releases?per_page=100`);
+  if (!r.ok) throw new Error(r.status);
+  return (await r.json()).filter(x => !x.draft && x.assets.length);
+}
