@@ -1,0 +1,55 @@
+name: Join uploaded pieces
+
+# For installers too big to upload in one go. Pieces named "<file>.part00",
+# "<file>.part01"... sit in a draft release with a SHA256SUMS.txt. This joins
+# them, checks them, attaches the whole files to the real release, removes the
+# draft, then starts the Windows Setup.exe job.
+
+on:
+  workflow_dispatch:
+    inputs:
+      draft:
+        description: Tag of the draft release holding the pieces
+        required: true
+      tag:
+        description: Tag of the release to attach the files to
+        required: true
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      DRAFT: ${{ inputs.draft }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: Find the draft and get the pieces
+        run: |
+          set -euo pipefail
+          id=$(gh api "repos/$GH_REPO/releases?per_page=100" | jq -r --arg t "$DRAFT" '[.[] | select(.draft and .tag_name == $t)] | if length == 1 then .[0].id else empty end')
+          [ -n "$id" ] || { echo "Need exactly one draft release tagged $DRAFT"; exit 1; }
+          echo "DRAFT_ID=$id" >> "$GITHUB_ENV"
+          mkdir in out
+          gh api --paginate "repos/$GH_REPO/releases/$id/assets?per_page=100" --jq '.[] | [.id, .name] | @tsv' |
+          while IFS=$'\t' read -r aid name; do
+            gh api -H "Accept: application/octet-stream" "repos/$GH_REPO/releases/assets/$aid" > "in/$name"
+          done
+          ls -l in
+      - name: Join and check
+        run: |
+          set -euo pipefail
+          while read -r sum name; do
+            if [ -f "in/$name" ]; then cp "in/$name" "out/$name"; else cat "in/$name".part[0-9][0-9] > "out/$name"; fi
+          done < in/SHA256SUMS.txt
+          cd out && sha256sum -c ../in/SHA256SUMS.txt
+      - name: Attach to the release
+        run: gh release upload "$TAG" out/* --clobber
+      - name: Remove the draft
+        run: gh api -X DELETE "repos/$GH_REPO/releases/$DRAFT_ID"
+      - name: Start the Windows Setup.exe job
+        run: gh workflow run windows-setup.yml -f tag="$TAG"
