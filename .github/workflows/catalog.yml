@@ -16,7 +16,8 @@ jobs:
     env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
     steps:
       - uses: actions/checkout@v4
-        with: { ref: '${{ (github.event_name == ''push'' || github.event_name == ''workflow_dispatch'') && github.ref_name || ''main'' }}' }}' }
+        with:
+          ref: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref_name || 'main' }}
       - run: python3 tools/build_catalog.py
       - name: Save the list
         run: |
