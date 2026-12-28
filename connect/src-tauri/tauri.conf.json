@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "BTC Connect",
+  "version": "1.0.0",
+  "identifier": "ai.vyno.btcconnect",
+  "build": { "frontendDist": "../ui" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{ "title": "BTC Connect", "width": 1080, "height": 760, "minWidth": 560, "minHeight": 480 }],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: https://abmreal1.github.io https://github.com https://*.githubusercontent.com https://github-production-user-asset-6210df.s3.amazonaws.com; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "publisher": "Vyno.ai",
+    "copyright": "Vyno.ai and BTC Studio",
+    "category": "Music",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "macOS": { "minimumSystemVersion": "11.0", "signingIdentity": "-" },
+    "windows": { "webviewInstallMode": { "type": "downloadBootstrapper" }, "nsis": { "installMode": "currentUser" } }
+  }
+}

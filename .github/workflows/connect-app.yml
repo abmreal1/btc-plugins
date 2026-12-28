@@ -1,0 +1,98 @@
+# Builds BTC Connect for Mac and Windows, tests it on both, then puts it in the "btc-connect" release.
+# To ship a new version: change "version" in connect/src-tauri/tauri.conf.json and Cargo.toml, and push to main.
+name: Build BTC Connect
+on:
+  push:
+    branches: [main, btc-connect]
+    paths: ['connect/**', '.github/workflows/connect-app.yml']
+  workflow_dispatch:
+permissions: { contents: write, actions: write }
+concurrency: { group: 'connect-${{ github.ref }}', cancel-in-progress: true }
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix: { os: [macos-latest, windows-latest] }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    defaults: { run: { shell: bash, working-directory: connect } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            connect/src-tauri/target
+          key: ${{ matrix.os }}-connect-${{ hashFiles('connect/src-tauri/Cargo.toml', 'connect/src-tauri/Cargo.lock') }}
+      - name: Fonts and icons
+        run: |
+          mkdir -p /tmp/f && cd /tmp/f && npm init -y >/dev/null && npm i --silent @fontsource/bagel-fat-one@5 @fontsource-variable/figtree@5
+          cd "$GITHUB_WORKSPACE/connect"
+          cp /tmp/f/node_modules/@fontsource/bagel-fat-one/files/bagel-fat-one-latin-400-normal.woff2 ui/fonts/bagel.woff2
+          cp /tmp/f/node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2 ui/fonts/figtree.woff2
+          printf '%s\n' '@font-face{font-family:"Bagel Fat One";src:url(bagel.woff2)}' '@font-face{font-family:"Figtree Variable";font-weight:300 900;src:url(figtree.woff2)}' > ui/fonts/fonts.css
+          npx --yes @tauri-apps/cli@2 icon icon.png
+      - name: Build for Mac
+        if: runner.os == 'macOS'
+        run: |
+          rustup target add x86_64-apple-darwin aarch64-apple-darwin
+          npx --yes @tauri-apps/cli@2 build --target universal-apple-darwin --bundles app
+          mkdir -p out root
+          cp -R "src-tauri/target/universal-apple-darwin/release/bundle/macos/BTC Connect.app" root/
+          codesign --verify --deep --strict "root/BTC Connect.app"
+          lipo -archs "root/BTC Connect.app/Contents/MacOS/btc-connect"
+          v=$(python3 -c "import json;print(json.load(open('src-tauri/tauri.conf.json'))['version'])")
+          pkgbuild --analyze --root root parts.plist
+          plutil -replace 0.BundleIsRelocatable -bool NO parts.plist
+          pkgbuild --root root --component-plist parts.plist --install-location /Applications --identifier ai.vyno.btcconnect.pkg --version "$v" out/BTC-Connect-Mac.pkg
+      - name: Build for Windows
+        if: runner.os == 'Windows'
+        run: |
+          npx --yes @tauri-apps/cli@2 build --bundles nsis
+          mkdir -p out && cp src-tauri/target/release/bundle/nsis/*-setup.exe out/BTC-Connect-Windows-Setup.exe
+      - name: Install it and test it with the real plugins
+        run: |
+          if [ "$RUNNER_OS" = macOS ]; then
+            sudo installer -pkg out/BTC-Connect-Mac.pkg -target /
+            exe="/Applications/BTC Connect.app/Contents/MacOS/btc-connect"
+          else
+            powershell -Command "Start-Process out/BTC-Connect-Windows-Setup.exe -ArgumentList '/S' -Wait"
+            exe="$(cygpath "$LOCALAPPDATA")/BTC Connect/btc-connect.exe"
+          fi
+          test -f "$exe"
+          export BTC_CATALOG="$(python3 -c "import os;print(os.path.abspath('../catalog.json'))")"
+          "$exe" --self-test self-test.log || { cat self-test.log; exit 1; }
+          cat self-test.log
+      - name: Take a picture of the window
+        continue-on-error: true
+        run: |
+          if [ "$RUNNER_OS" = macOS ]; then open -a "BTC Connect"; sleep 25; screencapture -x out/window.png; pgrep -x btc-connect
+          else
+            "$(cygpath "$LOCALAPPDATA")/BTC Connect/btc-connect.exe" & sleep 25
+            powershell -Command "Add-Type -A System.Windows.Forms,System.Drawing; \$b=[Windows.Forms.Screen]::PrimaryScreen.Bounds; \$i=New-Object Drawing.Bitmap \$b.Width,\$b.Height; [Drawing.Graphics]::FromImage(\$i).CopyFromScreen(0,0,0,0,\$i.Size); \$i.Save('out/window.png')"
+            tasklist | grep -i btc-connect
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ runner.os }}
+          path: |
+            connect/out
+            connect/src-tauri/Cargo.lock
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: got }
+      - run: |
+          v=$(jq -r .version connect/src-tauri/tauri.conf.json)
+          files=$(find got -name 'BTC-Connect-Mac.pkg' -o -name 'BTC-Connect-Windows-Setup.exe')
+          gh release view btc-connect >/dev/null 2>&1 || gh release create btc-connect --latest=false -t "BTC Connect $v" -n 'Installs every BTC plugin and app, and keeps them up to date.'
+          gh release upload btc-connect $files --clobber
+          gh release edit btc-connect -t "BTC Connect $v"
+          gh workflow run catalog.yml
