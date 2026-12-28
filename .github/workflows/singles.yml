@@ -1,13 +1,11 @@
-# After the plugin list changes, makes an installer for each plugin that is new or different. The site's Download buttons use them.
+# The plugin list job starts this when it finishes. Makes an installer for each plugin that is new or different. The site's Download buttons use them.
 name: Make an installer for each plugin
 on:
-  workflow_run: { workflows: [Update the plugin list], types: [completed], branches: [main] }
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: singles }
 jobs:
   place:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
     steps:
@@ -16,7 +14,7 @@ jobs:
     needs: place
     strategy:
       fail-fast: false
-      matrix: { include: [{ os: macos-latest, system: mac }, { os: windows-latest, system: win }] }
+      matrix: { include: [{ os: macos-15, system: mac }, { os: windows-latest, system: win }] }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
