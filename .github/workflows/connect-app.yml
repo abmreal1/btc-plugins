@@ -1,4 +1,4 @@
-# Builds BTC Connect for Mac and Windows, tests it on both, then puts it in the "btc-connect" release.
+# Builds BTC Connect for Mac and Windows, tests it on both, then puts each one that passes in the "btc-connect" release.
 # To ship a new version: change "version" in connect/src-tauri/tauri.conf.json and Cargo.toml, and push to main.
 name: Build BTC Connect
 on:
@@ -80,19 +80,12 @@ jobs:
           path: |
             connect/out
             connect/src-tauri/Cargo.lock
-  publish:
-    needs: build
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: { path: got }
-      - run: |
-          v=$(jq -r .version connect/src-tauri/tauri.conf.json)
-          files=$(find got/macos-latest got/windows-latest -name 'BTC-Connect-Mac.pkg' -o -name 'BTC-Connect-Windows-Setup.exe')
-          gh release view btc-connect >/dev/null 2>&1 || gh release create btc-connect --latest=false -t "BTC Connect $v" -n 'Installs every BTC plugin and app, and keeps them up to date.'
-          gh release upload btc-connect $files --clobber
+      - name: Publish
+        if: github.ref == 'refs/heads/main'
+        env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+        run: |
+          v=$(python3 -c "import json;print(json.load(open('src-tauri/tauri.conf.json'))['version'])")
+          gh release view btc-connect >/dev/null 2>&1 || gh release create btc-connect --latest=false -t "BTC Connect $v" -n 'Installs every BTC plugin and app, and keeps them up to date.' || sleep 5
+          gh release upload btc-connect out/BTC-Connect-* --clobber
           gh release edit btc-connect -t "BTC Connect $v"
           gh workflow run catalog.yml

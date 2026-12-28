@@ -15,5 +15,13 @@ function pick(assets) {
 async function releases() {
   const r = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/releases?per_page=100`);
   if (!r.ok) throw new Error(r.status);
-  return (await r.json()).filter(x => !x.draft && x.assets.length && !x.tag_name.startsWith('btc-connect'));
+  const all = await r.json(), app = all.find(x => x.tag_name === 'btc-connect');
+  if (window.cmac) connectButtons(app ? app.assets.map(a => a.name) : []);
+  return all.filter(x => !x.draft && x.assets.length && !x.tag_name.startsWith('btc-connect'));
+}
+// Only offer the versions of BTC Connect that are up.
+function connectButtons(names) {
+  cmac.hidden = !names.includes('BTC-Connect-Mac.pkg'); cwin.hidden = !names.includes('BTC-Connect-Windows-Setup.exe');
+  const late = [cmac.hidden && 'Mac', cwin.hidden && 'Windows'].filter(Boolean);
+  if (late.length) cmac.parentNode.after(el('p', { textContent: `The ${late.join(' and ')} version${late.length > 1 ? 's are' : ' is'} on the way.` }));
 }
