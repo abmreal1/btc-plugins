@@ -15,5 +15,5 @@ function pick(assets) {
 async function releases() {
   const r = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/releases?per_page=100`);
   if (!r.ok) throw new Error(r.status);
-  return (await r.json()).filter(x => !x.draft && x.assets.length);
+  return (await r.json()).filter(x => !x.draft && x.assets.length && !x.tag_name.startsWith('btc-connect'));
 }
