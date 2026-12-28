@@ -11,13 +11,14 @@ permissions: { contents: write }
 concurrency: { group: catalog }
 jobs:
   list:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 40
     env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref_name || 'main' }}
+      - run: which 7z || sudo apt-get install -y p7zip-full
       - run: python3 tools/build_catalog.py
       - name: Save the list
         run: |

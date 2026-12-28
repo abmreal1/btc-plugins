@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Builds catalog.json, the list that BTC Connect and the website read. Runs on macOS in GitHub Actions.
+"""Builds catalog.json, the list that BTC Connect and the website read. Runs in GitHub Actions.
 
 Every published release is opened up. Each plugin or app inside is packed into its own
 zip in the "btc-connect-files" release, so people can download them one at a time.
 If a name is in more than one release, the newest release wins.
 """
-import glob, hashlib, json, os, plistlib, re, shutil, subprocess, sys, tempfile, urllib.parse
+import glob, gzip, hashlib, io, json, lzma, os, plistlib, re, stat, struct, subprocess, sys, tempfile, urllib.parse, zipfile, zlib
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 REPO = os.environ.get('GH_REPO', 'abmreal1/btc-plugins')
@@ -46,26 +47,102 @@ def bundles(folder):
         dirs[:] = [n for n in dirs if os.path.splitext(n)[1] not in FOLDERS and n != '__MACOSX']
     return out
 
+def inside(root, rel):
+    """A path under root. Refuses names that would land anywhere else, including through a link."""
+    p = os.path.normpath(os.path.join(root, rel))
+    if p == str(root): return p
+    if not p.startswith(str(root) + os.sep): raise ValueError(f'Bad path in archive: {rel}')
+    if not (os.path.realpath(os.path.dirname(p)) + os.sep).startswith(os.path.realpath(root) + os.sep): raise ValueError(f'Bad link in archive: {rel}')
+    return p
+
+def write(p, data, mode):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    if stat.S_ISLNK(mode): os.symlink(data.decode(), p)
+    else:
+        with open(p, 'wb') as f: f.write(data)
+        os.chmod(p, (mode & 0o777) | 0o600)
+
+def unzip(src, into):
+    with zipfile.ZipFile(src) as z:
+        for i in z.infolist():
+            p, mode = inside(into, i.filename), i.external_attr >> 16
+            if i.is_dir(): os.makedirs(p, exist_ok=True)
+            else: write(p, z.read(i), mode or 0o644)
+
+def uncpio(raw, into):
+    """The file list inside a Mac installer: gzip or Apple's pbzx, then the old octal cpio format."""
+    if raw[:4] == b'pbzx':
+        out, at = [], 12
+        while at < len(raw):
+            _, n = struct.unpack('>QQ', raw[at:at + 16]); chunk = raw[at + 16:at + 16 + n]; at += 16 + n
+            out.append(lzma.decompress(chunk) if chunk[:6] == b'\xfd7zXZ\0' else chunk)
+        raw = b''.join(out)
+    elif raw[:2] == b'\x1f\x8b': raw = gzip.decompress(raw)
+    f = io.BytesIO(raw)
+    while True:
+        h = f.read(76)
+        if h[:6] != b'070707': raise ValueError('Unknown installer format')
+        mode, nlen, size = int(h[18:24], 8), int(h[59:65], 8), int(h[65:76], 8)
+        name, data = f.read(nlen)[:-1].decode(), f.read(size)
+        if name == 'TRAILER!!!': return
+        p = inside(into, name)
+        if stat.S_ISDIR(mode): os.makedirs(p, exist_ok=True)
+        else: write(p, data, mode)
+
+def unpkg(src, into):
+    with open(src, 'rb') as f:
+        magic, head, _, clen, _, _ = struct.unpack('>4sHHQQI', f.read(28))
+        if magic != b'xar!': raise ValueError('Not a Mac installer')
+        f.seek(head); toc = ET.fromstring(zlib.decompress(f.read(clen))).find('toc')
+        def walk(node, rel):
+            for x in node.findall('file'):
+                r, d = os.path.join(rel, x.findtext('name')), x.find('data')
+                if d is not None and os.path.basename(r) in ('Payload', 'Scripts'):
+                    f.seek(head + clen + int(d.findtext('offset'))); raw = f.read(int(d.findtext('length')))
+                    if d.find('encoding').get('style') == 'application/x-gzip': raw = zlib.decompress(raw)
+                    box = inside(into, r); os.makedirs(box, exist_ok=True)
+                    if os.path.basename(r) == 'Payload': uncpio(raw, box)
+                walk(x, r)
+        walk(toc, '')
+
 def expand(asset, into):
     """Unpacks a .pkg, .dmg or .zip, including one packed inside another."""
+    into = Path(into); into.mkdir(parents=True, exist_ok=True)
     name = str(asset).lower()
-    if name.endswith('.pkg'):
-        sh('pkgutil', '--expand-full', asset, into)
-    elif name.endswith('.dmg'):
-        mnt = tempfile.mkdtemp()
-        sh('hdiutil', 'attach', '-nobrowse', '-readonly', '-mountpoint', mnt, asset, input='Y\n')
-        try: shutil.copytree(mnt, into, symlinks=True, ignore=shutil.ignore_patterns('Applications', '.*'))
-        finally: subprocess.run(['hdiutil', 'detach', '-force', mnt])
-    else:
-        sh('ditto', '-x', '-k', asset, into)
+    if name.endswith('.pkg'): unpkg(asset, into)
+    elif name.endswith('.dmg'): sh('7z', 'x', '-y', '-snld', f'-o{into}', asset)
+    else: unzip(asset, into)
     if not bundles(into):
-        for inner in [p for e in ('pkg', 'dmg') for p in glob.glob(f'{into}/**/*.{e}', recursive=True) if os.path.isfile(p)]:
+        for inner in [p for e in ('pkg', 'dmg') for p in glob.glob(f'{glob.escape(str(into))}/**/*.{e}', recursive=True) if os.path.isfile(p)]:
             expand(inner, f'{inner}.open')
+
+def chips(exe):
+    """Which processors a Mac program runs on."""
+    kinds = {0x0100000c: 'arm64', 0x01000007: 'x86_64'}
+    with open(exe, 'rb') as f: h = f.read(4096)
+    if h[:4] in (b'\xca\xfe\xba\xbe', b'\xca\xfe\xba\xbf'):
+        step = 20 if h[3] == 0xbe else 32
+        return [kinds.get(struct.unpack_from('>I', h, 8 + step * i)[0], '?') for i in range(struct.unpack_from('>I', h, 4)[0])]
+    return [kinds.get(struct.unpack_from('<I', h, 4)[0], '?')] if h[:4] == b'\xcf\xfa\xed\xfe' else []
+
+def zip_up(found, out):
+    """Links and run permissions have to survive, or Mac signatures break."""
+    with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for b in found:
+            top = f'{FOLDERS[b.suffix]}/{b.name}'
+            for d, dirs, names in os.walk(b):
+                for n in sorted(names + [x for x in dirs if os.path.islink(os.path.join(d, x))]):
+                    p = os.path.join(d, n)
+                    if n == '.DS_Store': continue
+                    i = zipfile.ZipInfo(f'{top}/{os.path.relpath(p, b)}', (2026, 1, 1, 0, 0, 0))
+                    i.create_system, i.compress_type = 3, zipfile.ZIP_DEFLATED
+                    i.external_attr = os.lstat(p).st_mode << 16
+                    z.writestr(i, os.readlink(p) if os.path.islink(p) else Path(p).read_bytes())
 
 def mac_info(b):
     with open(b / 'Contents/Info.plist', 'rb') as f: p = plistlib.load(f)
     exe = b / 'Contents/MacOS' / p.get('CFBundleExecutable', b.stem)
-    return str(p.get('CFBundleShortVersionString') or p.get('CFBundleVersion') or ''), sh('lipo', '-archs', exe).split()
+    return str(p.get('CFBundleShortVersionString') or p.get('CFBundleVersion') or ''), chips(exe)
 
 def pack(name, system, found, work, have):
     """Zips one plugin's bundles for one system. The file name carries the content, so files never change."""
@@ -82,12 +159,8 @@ def pack(name, system, found, work, have):
     if asset in have:
         size, sha = have[asset]
     else:
-        stage = Path(tempfile.mkdtemp(dir=work))
-        for b in found:
-            dest = stage / FOLDERS[b.suffix]; dest.mkdir(exist_ok=True)
-            sh('ditto', '--noextattr', b, dest / b.name)
         out = work / asset
-        sh('ditto', '-c', '-k', '--norsrc', stage, out)
+        zip_up(found, out)
         size, sha = out.stat().st_size, file_sha(out)
         sh('gh', 'release', 'upload', FILES_TAG, out, '--clobber', '-R', REPO)
         have[asset] = (size, sha)
@@ -139,7 +212,7 @@ def main():
             box = work / r['tag_name'] / system; box.mkdir(parents=True)
             sh('gh', 'release', 'download', r['tag_name'], '-R', REPO, '-p', a['name'], '-D', box)
             try: expand(box / a['name'], box / 'open')
-            except subprocess.CalledProcessError as e: warn(f"Could not open {a['name']}: {e}"); continue
+            except (subprocess.CalledProcessError, ValueError, OSError, zipfile.BadZipFile, zlib.error, lzma.LZMAError) as e: warn(f"Could not open {a['name']}: {e}"); continue
             found = bundles(box / 'open')
             if system == 'win': found = [b for b in found if b.suffix == '.vst3' and (b / 'Contents/x86_64-win').is_dir()]
             if system == 'mac' and glob.glob(f"{box / 'open'}/**/Scripts", recursive=True):
