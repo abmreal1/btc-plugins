@@ -975,12 +975,12 @@
    "id": "vyno-console",
    "name": "Vyno Console",
    "kind": "app",
-   "about": "A recording console app with mic emulation, plugin hosting and Vyno.ai.",
+   "about": "A recording console app with mic emulation, plugin hosting and Vyno.ai. The Mac version adds Vyno Cable, which sends your voice into any DAW.",
    "added": "2026-12-28T22:31:20Z",
-   "updated": "2026-12-28T22:31:20Z",
-   "release": "vyno-everything",
+   "updated": "2026-12-28T22:32:44Z",
+   "release": "vyno-console",
    "version": "1.3.0",
-   "picture": null,
+   "picture": "https://abmreal1.github.io/btc-plugins/img/Vyno-Console.jpg",
    "mac": {
     "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/vyno-console-mac-6cd076da10c1.zip",
     "size": 9936157,
@@ -996,6 +996,13 @@
      "x86_64",
      "arm64"
     ]
+   },
+   "win": {
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/vyno-console/Vyno-Console-Windows-Setup.exe",
+    "size": 5787477,
+    "sha256": "17f8a8545773e0497a978bbf1cbac3b245844c865ea48df6da7daa00068deb7b",
+    "installer": "Vyno-Console-Windows-Setup.exe",
+    "files": []
    }
   },
   {
@@ -1187,13 +1194,13 @@
   {
    "id": "vynolink-pro",
    "name": "VynoLink Pro",
-   "kind": "plugin",
-   "about": "Work on music together with project codes, voice, stems, live recording and screen sharing.",
+   "kind": "app",
+   "about": "Work on music together from any DAW: project codes, voice, stems with effects printed, live recording and screen sharing. Early version.",
    "added": "2026-12-28T22:31:20Z",
-   "updated": "2026-12-28T22:31:20Z",
-   "release": "vyno-everything",
+   "updated": "2026-12-28T22:34:24Z",
+   "release": "vynolink-pro",
    "version": "0.2.0",
-   "picture": null,
+   "picture": "https://abmreal1.github.io/btc-plugins/img/VynoLink-Pro.jpg",
    "mac": {
     "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/vynolink-pro-mac-2ff67c894cab.zip",
     "size": 65560350,
@@ -1219,6 +1226,13 @@
      "x86_64",
      "arm64"
     ]
+   },
+   "win": {
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/vynolink-pro/VynoLink-Pro-Windows-Setup.exe",
+    "size": 23504689,
+    "sha256": "f3bf97a330b21a96e20e98fdb843c41e589bc541750ff2a871a3bf3e07b2ce48",
+    "installer": "VynoLink-Pro-Windows-Setup.exe",
+    "files": []
    }
   },
   {
