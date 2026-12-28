@@ -6,27 +6,28 @@
    "kind": "plugin",
    "about": "Wide, moving chorus driven by three LFOs.",
    "added": "2026-12-27T05:34:08Z",
-   "updated": "2026-12-27T05:34:08Z",
-   "release": "btc-plugin-pack-1",
+   "updated": "2026-12-28T22:31:20Z",
+   "release": "vyno-everything",
    "version": "1.0.0",
    "picture": "https://abmreal1.github.io/btc-plugins/img/Alien-Chorus.jpg",
    "mac": {
-    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/alien-chorus-mac-d6eb8bbd5dea.zip",
-    "size": 7047934,
-    "sha256": "f40d347007a8a7d6a7607961f83e9974d266f33fa4237356cb5dbd4ca6cb952c",
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/alien-chorus-mac-940087238001.zip",
+    "size": 12097095,
+    "sha256": "a00c1085bd26ff4b9bfefb79b355f7b574813d377b6fb378845753b6d38728d6",
     "files": [
      {
       "folder": "Components",
       "name": "Alien Chorus.component",
-      "tree": "acd6f140df52e3f8dc2174720a2f4ff07cc04762f9773caaa9ad3b950591e3eb"
+      "tree": "ad6a002a80bf91467ed311cd62dafbd8be24fa7e624545e0c7de32e02e50c558"
      },
      {
       "folder": "VST3",
       "name": "Alien Chorus.vst3",
-      "tree": "323ab674687ed9bf8a605bcdd6aea732993267c75839e73506840d384b745145"
+      "tree": "6ac9c78d835c6fd73a3064ed7aace7b0eb71fa0f4cffd47139fb99c411ac559a"
      }
     ],
     "arch": [
+     "x86_64",
      "arm64"
     ]
    },
@@ -49,27 +50,28 @@
    "kind": "plugin",
    "about": "Nine-voice flanger, from slow swirl to jet engine.",
    "added": "2026-12-27T05:34:08Z",
-   "updated": "2026-12-27T05:34:08Z",
-   "release": "btc-plugin-pack-1",
+   "updated": "2026-12-28T22:31:20Z",
+   "release": "vyno-everything",
    "version": "1.0.0",
    "picture": "https://abmreal1.github.io/btc-plugins/img/Alien-Flange.jpg",
    "mac": {
-    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/alien-flange-mac-34f11af5473e.zip",
-    "size": 7038625,
-    "sha256": "a82676a127ae2f3ddec6d74bce8280dbf70d011ad2a44089b77fd1c33f50726f",
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/alien-flange-mac-67614c99d8ad.zip",
+    "size": 12068479,
+    "sha256": "d1f1d447ab32de1ab6d297ace382ba84de96103cd5f3223dcbe2840af34d9c83",
     "files": [
      {
       "folder": "Components",
       "name": "Alien Flange.component",
-      "tree": "91816b61332d8a3be0eedca41519e7f09245411789a1daa9931e57300b545967"
+      "tree": "59199a63d8a5d4c108b5a61abfcf662b1b9f54301fddb783207e459ef69999aa"
      },
      {
       "folder": "VST3",
       "name": "Alien Flange.vst3",
-      "tree": "4c6bffda80d30a5e4982f275722db7ced7965db2a3073110146c254b96c2f5f4"
+      "tree": "6e6dfeb89be415e635047fbd2575e2fd3ad1f77c1590f12f0824438d93ca8e3c"
      }
     ],
     "arch": [
+     "x86_64",
      "arm64"
     ]
    },
@@ -92,27 +94,28 @@
    "kind": "plugin",
    "about": "Three-band compressor with a master maximizer on the end.",
    "added": "2026-12-27T05:34:08Z",
-   "updated": "2026-12-27T05:34:08Z",
-   "release": "btc-plugin-pack-1",
+   "updated": "2026-12-28T22:31:20Z",
+   "release": "vyno-everything",
    "version": "1.0.0",
    "picture": "https://abmreal1.github.io/btc-plugins/img/Alien-Max.jpg",
    "mac": {
-    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/alien-max-mac-f677f4879d85.zip",
-    "size": 7110570,
-    "sha256": "85444c7d6a79d4f28e7b352f806e1a5d4c02f06ef38fc2bf51119edbfe141dba",
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/alien-max-mac-219dff322e05.zip",
+    "size": 12197911,
+    "sha256": "586b6c86e6593c7a92f04b366404c8d82293a29d7a4515664bb0711e56701a9c",
     "files": [
      {
       "folder": "Components",
       "name": "Alien Max.component",
-      "tree": "684869c6d3dc2a667b6cc48a436dbb5f6065b835b36f57e8537bcbf3316dda0d"
+      "tree": "8b03f6e8f7543e85d60cebe319ce7d358bec028973252b53dcddec90565fb25a"
      },
      {
       "folder": "VST3",
       "name": "Alien Max.vst3",
-      "tree": "cd13947ab4e9f7ba06607b4964f1015889723dfad686cd717c8cc741094a4050"
+      "tree": "f893488097c825251e25beee1e21edb103dc98b7b17dab550ff661c4712d97f2"
      }
     ],
     "arch": [
+     "x86_64",
      "arm64"
     ]
    },
@@ -135,27 +138,28 @@
    "kind": "plugin",
    "about": "Stereo width and offset that keeps your low end mono-safe.",
    "added": "2026-12-27T05:34:08Z",
-   "updated": "2026-12-27T05:34:08Z",
-   "release": "btc-plugin-pack-1",
+   "updated": "2026-12-28T22:31:20Z",
+   "release": "vyno-everything",
    "version": "1.0.0",
    "picture": "https://abmreal1.github.io/btc-plugins/img/Alien-Stereo.jpg",
    "mac": {
-    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/alien-stereo-mac-29c61e971698.zip",
-    "size": 7136938,
-    "sha256": "d5db05427713bce67ce63e3623cd05a78d6604f7c9b215d785b29b852e05e6e7",
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/alien-stereo-mac-5b3017f9d0ec.zip",
+    "size": 12267124,
+    "sha256": "158cac5ff1a813a813e91c274359d8e2f9908674098dcdb51e86bd8fa0035456",
     "files": [
      {
       "folder": "Components",
       "name": "Alien Stereo.component",
-      "tree": "844e9d9196a5a4f865e7ca3de0547dff7eb8521dc4bc002b06625e67471abdf3"
+      "tree": "4c09a5d0b1e9994f6a23520b0703a859904c0ec590d06fd46617ea7d4c2d8a92"
      },
      {
       "folder": "VST3",
       "name": "Alien Stereo.vst3",
-      "tree": "15d2fd6c781fe60ab2af8838696cc50097799b28733fcaaf5219707fb757d2fa"
+      "tree": "8cf1155a22a1b07bdacc776a7d52674a4dd71d517f825bf92d885c0d78ed4023"
      }
     ],
     "arch": [
+     "x86_64",
      "arm64"
     ]
    },
@@ -178,27 +182,28 @@
    "kind": "plugin",
    "about": "Real-time pitch correction with a low-latency mode for recording.",
    "added": "2026-12-27T05:34:08Z",
-   "updated": "2026-12-27T05:34:08Z",
-   "release": "btc-plugin-pack-1",
+   "updated": "2026-12-28T22:31:20Z",
+   "release": "vyno-everything",
    "version": "1.0.0",
    "picture": "https://abmreal1.github.io/btc-plugins/img/CataTune.jpg",
    "mac": {
-    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/catatune-mac-dba53cd3cbbb.zip",
-    "size": 7799233,
-    "sha256": "47a6aedcc45239dd6c22cd830819ee52f03a41272226e61a31d75620ed7c2516",
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/catatune-mac-d6ec163380af.zip",
+    "size": 13564137,
+    "sha256": "6d19d776dd4dbe1f51a53b9035da3d72f49b70d684dc9b48343c701c66b4bbdd",
     "files": [
      {
       "folder": "Components",
       "name": "CataTune.component",
-      "tree": "b92505c2c935368040009f5f161ff6c41b6136c0e4836d27c26e36b7b1af1bdd"
+      "tree": "3add155218d7190bece06a5e93768ce5cdd603405005e4a5e806d172dd253a22"
      },
      {
       "folder": "VST3",
       "name": "CataTune.vst3",
-      "tree": "38b962ffc4c5e709174aacd30d9f5f8ac18329040464393453fc7cfc99681983"
+      "tree": "b19617494e1cb33c57b92dd478ebc62ab7a0ce0112cca7837491acea91e2f32b"
      }
     ],
     "arch": [
+     "x86_64",
      "arm64"
     ]
    },
@@ -221,27 +226,33 @@
    "kind": "plugin",
    "about": "Finds the BPM and key of a beat and sends the key to CataTune.",
    "added": "2026-12-27T05:34:08Z",
-   "updated": "2026-12-27T05:34:08Z",
-   "release": "btc-plugin-pack-1",
+   "updated": "2026-12-28T22:31:20Z",
+   "release": "vyno-everything",
    "version": "1.0.0",
    "picture": "https://abmreal1.github.io/btc-plugins/img/KittyKey.jpg",
    "mac": {
-    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/kittykey-mac-1966e1ee5d54.zip",
-    "size": 6851777,
-    "sha256": "3c32a08f038cb967cb7c66a031381e357332bb2fad324bc9ab14691ed2bc2635",
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/kittykey-mac-e678fb0d9f19.zip",
+    "size": 17599480,
+    "sha256": "55e057dbaa2e1936b293ab864fca7db1c99af6039b196d915f82983ef33e71e5",
     "files": [
+     {
+      "folder": "Applications",
+      "name": "KittyKey.app",
+      "tree": "b927cdf940c6c8806e3d36b51330e217ffc8dd8d4b39a30612919b298d6940be"
+     },
      {
       "folder": "Components",
       "name": "KittyKey.component",
-      "tree": "698cefde4df66a770e37852147d3c985c9a140c0039c67c9050f9ea853a4062f"
+      "tree": "7e6bb40a7a5d5f775c2cc3ed8600dac6dd2ef5e18a9bd2b6f2889424f6d33dd2"
      },
      {
       "folder": "VST3",
       "name": "KittyKey.vst3",
-      "tree": "4d140099ab13a68274c56e151e5fa41d868d47365e34681c65728519a64db803"
+      "tree": "9a6bcf2526c2b91f06e3c16322c8c47c3b64b4b48f439878450039d247239d15"
      }
     ],
     "arch": [
+     "x86_64",
      "arm64"
     ]
    },
@@ -264,27 +275,28 @@
    "kind": "plugin",
    "about": "Vocal and bus compressor with a limiter built in.",
    "added": "2026-12-27T05:34:08Z",
-   "updated": "2026-12-27T05:34:08Z",
-   "release": "btc-plugin-pack-1",
+   "updated": "2026-12-28T22:31:20Z",
+   "release": "vyno-everything",
    "version": "1.0.0",
    "picture": "https://abmreal1.github.io/btc-plugins/img/Lullaby-Comp.jpg",
    "mac": {
-    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/lullaby-comp-mac-95e42e7f3da7.zip",
-    "size": 7265482,
-    "sha256": "4de7b2e513fcb0f56763d2f16e4f8de522d62850295f0a859f9bf3820c76dea5",
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/lullaby-comp-mac-9e8935fa4b13.zip",
+    "size": 12517709,
+    "sha256": "69371335410a4efc6d7eb52c370704896188857664e1dfa1962ebaeb93545429",
     "files": [
      {
       "folder": "Components",
       "name": "Lullaby Comp.component",
-      "tree": "824c211c7e9bb622ad5f1e15831a1bc5bc85411773e1aa4a603823549da9d324"
+      "tree": "949062e919f076c1db88355f8672866591e6ae821c40b1c950639077c54c8dd6"
      },
      {
       "folder": "VST3",
       "name": "Lullaby Comp.vst3",
-      "tree": "e079990897b2c78318ae30938108e734da91ff2bc4929219cec270795ea101f8"
+      "tree": "1182fb86ffca035ef58fc81b0bb62fa2d96892ea4426c831105fba4869df3cf1"
      }
     ],
     "arch": [
+     "x86_64",
      "arm64"
     ]
    },
@@ -307,27 +319,28 @@
    "kind": "plugin",
    "about": "Tames harsh S sounds, split or wide, with a listen mode.",
    "added": "2026-12-27T05:34:08Z",
-   "updated": "2026-12-27T05:34:08Z",
-   "release": "btc-plugin-pack-1",
+   "updated": "2026-12-28T22:31:20Z",
+   "release": "vyno-everything",
    "version": "1.0.0",
    "picture": "https://abmreal1.github.io/btc-plugins/img/Lullaby-DeEsser.jpg",
    "mac": {
-    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/lullaby-deesser-mac-6a1c7a4bfbe3.zip",
-    "size": 7262092,
-    "sha256": "00f86377b0d93814bd5ba9133f47e0d9f5062f60a5ce2b5ffe5d3cef8db41fe4",
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/lullaby-deesser-mac-43d3bb466141.zip",
+    "size": 12507399,
+    "sha256": "e25ab53722702e89017e29ee5ad4a4553f229c35524cfd24a0271f6583d4101f",
     "files": [
      {
       "folder": "Components",
       "name": "Lullaby DeEsser.component",
-      "tree": "14ff41a36a89867a224d37bd9eca6f0e516a3b3186781ec0ce9cf6b7bf785c3b"
+      "tree": "26450d198c0205a9391722f1ae1239ff811e5ea5d61a2a081f5c2fb792d12b61"
      },
      {
       "folder": "VST3",
       "name": "Lullaby DeEsser.vst3",
-      "tree": "3d56757083d4a087220f2ac5be07194c413da45c1886e84ee73950789085c755"
+      "tree": "cb3f7592182be1dc4c332ebf181caf2073668b23063f85b471274436f8c43196"
      }
     ],
     "arch": [
+     "x86_64",
      "arm64"
     ]
    },
@@ -350,27 +363,28 @@
    "kind": "plugin",
    "about": "Multiband dynamics: four crossover bands plus two floating ones.",
    "added": "2026-12-27T05:34:08Z",
-   "updated": "2026-12-27T05:34:08Z",
-   "release": "btc-plugin-pack-1",
+   "updated": "2026-12-28T22:31:20Z",
+   "release": "vyno-everything",
    "version": "1.0.0",
    "picture": "https://abmreal1.github.io/btc-plugins/img/Lullaby-M6.jpg",
    "mac": {
-    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/lullaby-m6-mac-8fcbbb3762cb.zip",
-    "size": 7455718,
-    "sha256": "c145b92e83a8eb168911bbdb2754a745ced55e9d912d449a4c904f6701ab304f",
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/lullaby-m6-mac-bf5f5fa07bc0.zip",
+    "size": 12888976,
+    "sha256": "efe53775813268e73f71b8e03263007b231af20bca7668b6357d63a083deea86",
     "files": [
      {
       "folder": "Components",
       "name": "Lullaby M6.component",
-      "tree": "6536417d030ad93eac418358b94823e0db1d2eb143f19ee4a4b1fba0b9c9ac70"
+      "tree": "65b5e5249efb5b37e003ecc95f2d4849caf76b7e4317d131c9f1eca1efbcdb1b"
      },
      {
       "folder": "VST3",
       "name": "Lullaby M6.vst3",
-      "tree": "6e163fa32abbba252636e6d1be2adb9062f415828c60db30dca2c87b54fd8aa6"
+      "tree": "151ba30f1f3473c07f46aa304d73f284cc1d40923bb4cd75cb777a793bed34cc"
      }
     ],
     "arch": [
+     "x86_64",
      "arm64"
     ]
    },
@@ -393,27 +407,28 @@
    "kind": "plugin",
    "about": "Six-band dynamic EQ with analyser, mid/side and sidechain.",
    "added": "2026-12-27T05:34:08Z",
-   "updated": "2026-12-27T05:34:08Z",
-   "release": "btc-plugin-pack-1",
+   "updated": "2026-12-28T22:31:20Z",
+   "release": "vyno-everything",
    "version": "1.0.0",
    "picture": "https://abmreal1.github.io/btc-plugins/img/Lullaby-Q6.jpg",
    "mac": {
-    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/lullaby-q6-mac-27007c69f2b8.zip",
-    "size": 7808751,
-    "sha256": "36593a67290d766c3954752150ca3b0f5facddb3779fc4be204ff318c86217c6",
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/lullaby-q6-mac-8fcae4a02838.zip",
+    "size": 13592522,
+    "sha256": "1b9be4c2ba2ac2bc5499f206c364ab7df5c963b220f5bd6662efdc0a895653d6",
     "files": [
      {
       "folder": "Components",
       "name": "Lullaby Q6.component",
-      "tree": "feb5f1719588255faa316364e86b3ce2e2cdd7eefe7453b2a94b4ad9761d817d"
+      "tree": "fa88da66ecc37ac58e6500798815d83058876071a21db4f8bb517e823ace1cdc"
      },
      {
       "folder": "VST3",
       "name": "Lullaby Q6.vst3",
-      "tree": "71675dc55decd9e7d11e9bf2d6917f2575f286eda7caae95c6148d5e6cadc7f2"
+      "tree": "3164ee02f6044763d63aac72f33c726193a7204b15ef0e53d2fd657b5c435a5f"
      }
     ],
     "arch": [
+     "x86_64",
      "arm64"
     ]
    },
@@ -436,27 +451,28 @@
    "kind": "plugin",
    "about": "A whole vocal channel on six faders, from bass to pitch.",
    "added": "2026-12-27T05:34:08Z",
-   "updated": "2026-12-27T05:34:08Z",
-   "release": "btc-plugin-pack-1",
+   "updated": "2026-12-28T22:31:20Z",
+   "release": "vyno-everything",
    "version": "1.0.0",
    "picture": "https://abmreal1.github.io/btc-plugins/img/Lullaby-Vocals.jpg",
    "mac": {
-    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/lullaby-vocals-mac-c861f407e219.zip",
-    "size": 7399243,
-    "sha256": "d434d774079e8c3f5c316985976ab62cf6ace2030ff63274571e56e817fc16c3",
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/lullaby-vocals-mac-01ae7812b1ad.zip",
+    "size": 12794584,
+    "sha256": "778fbaa4ea5d8291a55f34ea7345e17412473c8da993aa0fda04f718926ba312",
     "files": [
      {
       "folder": "Components",
       "name": "Lullaby Vocals.component",
-      "tree": "5ae0f051ff54047765fe7bb6e2dd846c8ff4791aa942ed8023b1f4d5b32a6a5f"
+      "tree": "d31a069002c5037acbc876e7a61e0080aaa30a1ce2569bd979345fc558c44409"
      },
      {
       "folder": "VST3",
       "name": "Lullaby Vocals.vst3",
-      "tree": "83cf6c33300ae70618146f97e015dcac9e29912f2da2fda19fb076b60d53c2fc"
+      "tree": "94a02abaa0e17fcd1d7b3cb44f9c321aa0c7990f1166976e36a965eeecf89ee1"
      }
     ],
     "arch": [
+     "x86_64",
      "arm64"
     ]
    },
@@ -523,27 +539,28 @@
    "kind": "plugin",
    "about": "Tempo-locked delay: dual, ping-pong, or a rhythm you draw.",
    "added": "2026-12-27T05:34:08Z",
-   "updated": "2026-12-27T05:34:08Z",
-   "release": "btc-plugin-pack-1",
+   "updated": "2026-12-28T22:31:20Z",
+   "release": "vyno-everything",
    "version": "1.0.0",
    "picture": "https://abmreal1.github.io/btc-plugins/img/Phantom-Echo.jpg",
    "mac": {
-    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/phantom-echo-mac-8d3483ba085b.zip",
-    "size": 7766121,
-    "sha256": "2db00bfce3dfb4fe4aee6691f577412aa7cd03ceee9d7189d4d58c2e45b7a8db",
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/phantom-echo-mac-c5c1fac5793a.zip",
+    "size": 13520685,
+    "sha256": "29ace06a93ea06fa54560f03bb87de60edf5871787da4ffbb7c7b80178f3be3b",
     "files": [
      {
       "folder": "Components",
       "name": "Phantom Echo.component",
-      "tree": "e42d6b57371c19dd0a1000cfe6b18b86017195de44cf33a7370b29fa4bdc7976"
+      "tree": "f79f3a5a0286d89cb496da8bb12d9ec86f38da14feab20186410b055befb7be5"
      },
      {
       "folder": "VST3",
       "name": "Phantom Echo.vst3",
-      "tree": "86b52aedc47843d2c4687206ae48448e5909a90e980114ecc78a59b9594a5e0d"
+      "tree": "bc09541b68d921b285496d26193ee5371a604b757a41e529570f539dc0bed5db"
      }
     ],
     "arch": [
+     "x86_64",
      "arm64"
     ]
    },
@@ -566,27 +583,28 @@
    "kind": "plugin",
    "about": "Reverb that builds its own rooms or bends an impulse you load.",
    "added": "2026-12-27T05:34:08Z",
-   "updated": "2026-12-27T05:34:08Z",
-   "release": "btc-plugin-pack-1",
+   "updated": "2026-12-28T22:31:20Z",
+   "release": "vyno-everything",
    "version": "1.0.0",
    "picture": "https://abmreal1.github.io/btc-plugins/img/Phantom-Hall.jpg",
    "mac": {
-    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/phantom-hall-mac-61e5ac6864d5.zip",
-    "size": 7956698,
-    "sha256": "36dee2bbf97407a2ec48dda94e7385367947d5352e89b952fe46b82f7b8a0157",
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/phantom-hall-mac-03ef6d4192e4.zip",
+    "size": 13906809,
+    "sha256": "4b97f62eee9028b07cc3177cf3a814a6efa096a710e5ffae0e50027c5b4aab98",
     "files": [
      {
       "folder": "Components",
       "name": "Phantom Hall.component",
-      "tree": "38a83e47aec8f71fe2153c74ba5a01282a70fc25dc92f9fee014bfb382b45e80"
+      "tree": "d5031b0c8f03f9f93b53dd50dc5061d0e615f79032730ee834f3c7808d1a3edf"
      },
      {
       "folder": "VST3",
       "name": "Phantom Hall.vst3",
-      "tree": "41a306bbb668cd0c20208911575c4223cfc0f29092ddd187736f43d939bacadb"
+      "tree": "cef68247c332d5e3bbbfbdb91b6375730a3fefe9665545ff768b43cd5032f8c6"
      }
     ],
     "arch": [
+     "x86_64",
      "arm64"
     ]
    },
@@ -609,27 +627,28 @@
    "kind": "plugin",
    "about": "Two-lane dynamic EQ, mid/side or left/right.",
    "added": "2026-12-27T05:34:08Z",
-   "updated": "2026-12-27T05:34:08Z",
-   "release": "btc-plugin-pack-1",
+   "updated": "2026-12-28T22:31:20Z",
+   "release": "vyno-everything",
    "version": "1.0.0",
    "picture": "https://abmreal1.github.io/btc-plugins/img/Royal-DynEQ.jpg",
    "mac": {
-    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/royal-dyneq-mac-48d24a733245.zip",
-    "size": 7658619,
-    "sha256": "381a396340b032c4cf17fec1b6109d83a69453257f83931e026d468c65d03e7c",
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/royal-dyneq-mac-8c9d4b5fc858.zip",
+    "size": 13296961,
+    "sha256": "fbb8bb8fa6e782a14239f651d8279305b8ba06467f96b0c212891bc71b5ed271",
     "files": [
      {
       "folder": "Components",
       "name": "Royal DynEQ.component",
-      "tree": "da74d3b684250588ac842bc839de38feee7fe9f871fa6c56ee63a545f9bbb30a"
+      "tree": "17ce5424845751375e35775971defffe09471fdf2f8ed80bf62472358bfac981"
      },
      {
       "folder": "VST3",
       "name": "Royal DynEQ.vst3",
-      "tree": "7bbad2ad32f730985e09da695d3cdf92348e443d061db079a93bdddb6838dca8"
+      "tree": "62ceb30c9d4a7ec3553fb4eda2dcd621beabf66781d731bca1cd02a7b31f9c72"
      }
     ],
     "arch": [
+     "x86_64",
      "arm64"
     ]
    },
@@ -652,27 +671,28 @@
    "kind": "plugin",
    "about": "Gate, compressor, saturation and limiter in one window.",
    "added": "2026-12-27T05:34:08Z",
-   "updated": "2026-12-27T05:34:08Z",
-   "release": "btc-plugin-pack-1",
+   "updated": "2026-12-28T22:31:20Z",
+   "release": "vyno-everything",
    "version": "1.0.0",
    "picture": "https://abmreal1.github.io/btc-plugins/img/Royal-Limiter.jpg",
    "mac": {
-    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/royal-limiter-mac-8e3cb9d639e4.zip",
-    "size": 7647405,
-    "sha256": "8db5709bf1569eb50cd397496edced97f3839dd896fe3526bfe5230c09659ea8",
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/royal-limiter-mac-ef91a15e5118.zip",
+    "size": 13274023,
+    "sha256": "2f8c11c6898076a2db6a12968761a1938b7263cbebddc9b1c3ac2f97334a431c",
     "files": [
      {
       "folder": "Components",
       "name": "Royal Limiter.component",
-      "tree": "7fa97020150f0368ef2affb84c115f753e9996c67113fcfbcb004e6ee7b83ba6"
+      "tree": "68a1d77af14c8850d8fd3b94b8c7a86be369573f6b8e301f9ec322ca43c0fa18"
      },
      {
       "folder": "VST3",
       "name": "Royal Limiter.vst3",
-      "tree": "1319b4ae97eec628857cf0e37667f8685e2ff5ffb055e6ee0654a18aaeaa8ab3"
+      "tree": "9912b4fd662732f696397e874e498ff04c4f1bf0bd201c4901d56bca74e6e9b1"
      }
     ],
     "arch": [
+     "x86_64",
      "arm64"
     ]
    },
@@ -695,27 +715,28 @@
    "kind": "plugin",
    "about": "Twelve-band EQ with dynamic bands and no latency.",
    "added": "2026-12-27T05:34:08Z",
-   "updated": "2026-12-27T05:34:08Z",
-   "release": "btc-plugin-pack-1",
+   "updated": "2026-12-28T22:31:20Z",
+   "release": "vyno-everything",
    "version": "1.0.0",
    "picture": "https://abmreal1.github.io/btc-plugins/img/Royal-Q.jpg",
    "mac": {
-    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/royal-q-mac-c9bd6570ae41.zip",
-    "size": 7659225,
-    "sha256": "31a92655ac33698593b9fd3318d3e1124c7c1337f30c53997070a586360ad1f1",
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/royal-q-mac-8e004ef57efe.zip",
+    "size": 13296250,
+    "sha256": "632443511c3854ee20a5d15d68186ddb77e497e9f88eff99facf4504fb15dd9f",
     "files": [
      {
       "folder": "Components",
       "name": "Royal Q.component",
-      "tree": "40cfda918b19e8cff08da5e249a652a8e9c0701e78562d7b24c70f3562ffbb46"
+      "tree": "a842ad51277e1279ae8e73cddcbc46541781e59d1425b7408a63d67bc534f8cb"
      },
      {
       "folder": "VST3",
       "name": "Royal Q.vst3",
-      "tree": "816daf8b8acccc92f895931a9f3d705614a6499a93f1462b71c1ef95043499b3"
+      "tree": "a73fff8ca002f8dfe9ff25bdbadb9dfd359669b72f375fb37c62f689e4c0fbc3"
      }
     ],
     "arch": [
+     "x86_64",
      "arm64"
     ]
    },
@@ -738,27 +759,33 @@
    "kind": "plugin",
    "about": "Cleans up a rough mic: noise removal, tone correction and mic voicings.",
    "added": "2026-12-27T05:34:08Z",
-   "updated": "2026-12-27T05:34:08Z",
-   "release": "btc-plugin-pack-1",
+   "updated": "2026-12-28T22:31:20Z",
+   "release": "vyno-everything",
    "version": "1.0.0",
    "picture": "https://abmreal1.github.io/btc-plugins/img/Shxyvons-Fix.jpg",
    "mac": {
-    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/shxyvons-fix-mac-11bf90dcc1cb.zip",
-    "size": 8328084,
-    "sha256": "3fa530f8d9313b11d7f545e9dcb65edc50cde80a2dd4298cd50536388fcbd7b7",
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/shxyvons-fix-mac-3efdd4d418da.zip",
+    "size": 22015056,
+    "sha256": "f8b4fb583e6187a31ee2ef5a898225d5a5879802b35c7168a1681f8e4e76873e",
     "files": [
+     {
+      "folder": "Applications",
+      "name": "Shxyvons Fix.app",
+      "tree": "bd230f9fcd2ac6c4f7954e3267b0357fa9c2cfd32ce27374e89690975f43535f"
+     },
      {
       "folder": "Components",
       "name": "Shxyvons Fix.component",
-      "tree": "13f1dbed3a923506cf927d67b2eb88d1c92a5d9a10cabb7ea7ec487fd85a1138"
+      "tree": "2360cd767f55fa66c02d8af07454017c135ea6034b853529c6ba64c48d115681"
      },
      {
       "folder": "VST3",
       "name": "Shxyvons Fix.vst3",
-      "tree": "1a1485936cc99afa1b402ade6779e415695facbce52f54818ebc1683d5409787"
+      "tree": "777f5eb3af0b947ffc85c22c341efd18af9f0cd69389b09caf17b417a67db3b2"
      }
     ],
     "arch": [
+     "x86_64",
      "arm64"
     ]
    },
@@ -825,27 +852,33 @@
    "kind": "plugin",
    "about": "Balances a beat and opens a pocket for the vocal.",
    "added": "2026-12-27T05:34:08Z",
-   "updated": "2026-12-27T05:34:08Z",
-   "release": "btc-plugin-pack-1",
+   "updated": "2026-12-28T22:31:20Z",
+   "release": "vyno-everything",
    "version": "1.0.0",
    "picture": "https://abmreal1.github.io/btc-plugins/img/Vyno-Beat-Mixer.jpg",
    "mac": {
-    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/vyno-beat-mixer-mac-3d1ceb159fcf.zip",
-    "size": 7658250,
-    "sha256": "8fd0b1015c6f3fe7aef012cb7e68e4db50f995c8a31a9c6b23a808684f6f5f6c",
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/vyno-beat-mixer-mac-26c2aecdd772.zip",
+    "size": 19990703,
+    "sha256": "98a06447ba6967296b5a89fe7dcbdcfff2b62a6d0491a58987bc226c62306047",
     "files": [
+     {
+      "folder": "Applications",
+      "name": "Vyno Beat Mixer.app",
+      "tree": "e9507e8e0a1d09e48f93af59fade209ae785b6e04673fd72ce3fcfc65da63682"
+     },
      {
       "folder": "Components",
       "name": "Vyno Beat Mixer.component",
-      "tree": "39d38b0314fe8513bea15f6e659b59edb8c36c63ab3d76f5ea13ea57938c41c6"
+      "tree": "072b194b993e57a505f293f3df021a305cae8856c042e45260665094f5a4dfd4"
      },
      {
       "folder": "VST3",
       "name": "Vyno Beat Mixer.vst3",
-      "tree": "fd5fcf96eafd409c4c6d89018d7399494f8837952b3d4b8826426b7b2f54eb9e"
+      "tree": "4bd635cc639398bf7a91f3ac0f250248bd0b901aa448ac1dbca6328197599a1b"
      }
     ],
     "arch": [
+     "x86_64",
      "arm64"
     ]
    },
@@ -895,32 +928,109 @@
    }
   },
   {
+   "id": "vyno-channel",
+   "name": "Vyno Channel",
+   "kind": "plugin",
+   "about": "The Vyno Console vocal channel as a plugin, with mic emulation, preamps, CataTune and Vyno.ai.",
+   "added": "2026-12-28T22:31:20Z",
+   "updated": "2026-12-28T22:31:20Z",
+   "release": "vyno-everything",
+   "version": "1.0.0",
+   "picture": "https://abmreal1.github.io/btc-plugins/img/Vyno-Channel.jpg",
+   "mac": {
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/vyno-channel-mac-c3b869860c99.zip",
+    "size": 16614946,
+    "sha256": "d8349384237b3cd18676a19cbae5bc93122845801f6f9eea04f2f4ff51f9fff5",
+    "files": [
+     {
+      "folder": "Components",
+      "name": "Vyno Channel.component",
+      "tree": "e4014e86bda473cd2ea0efe3f020f19dd158a45e0e799a670c83d8edfdf33b27"
+     },
+     {
+      "folder": "VST3",
+      "name": "Vyno Channel.vst3",
+      "tree": "e553a4a36fdfb4d46213870126a3d01f8e3225766e51659b4ddec6a9129a37f4"
+     }
+    ],
+    "arch": [
+     "x86_64",
+     "arm64"
+    ]
+   },
+   "win": {
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/vyno-channel-win-459439e1c754.zip",
+    "size": 5319752,
+    "sha256": "9cda66ae82fec3a7efb976827194280c0d77644601f5e07607f3e250673643f6",
+    "files": [
+     {
+      "folder": "VST3",
+      "name": "Vyno Channel.vst3",
+      "tree": "5a83e3362753d212d4ee6d4b4e2bbefe6b6e63911af6abd6fc50959b72a5c838"
+     }
+    ]
+   }
+  },
+  {
+   "id": "vyno-console",
+   "name": "Vyno Console",
+   "kind": "app",
+   "about": "A recording console app with mic emulation, plugin hosting and Vyno.ai.",
+   "added": "2026-12-28T22:31:20Z",
+   "updated": "2026-12-28T22:31:20Z",
+   "release": "vyno-everything",
+   "version": "1.3.0",
+   "picture": null,
+   "mac": {
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/vyno-console-mac-6cd076da10c1.zip",
+    "size": 9936157,
+    "sha256": "91d3b64067e9aa999263588379728dc04b01105e0e7bfadb9a8e79e7e4d55e81",
+    "files": [
+     {
+      "folder": "Applications",
+      "name": "Vyno Console.app",
+      "tree": "c0ac63d4b7eac548d8002e60fc4ad4e40e905fb1acd64373c37f75befa485632"
+     }
+    ],
+    "arch": [
+     "x86_64",
+     "arm64"
+    ]
+   }
+  },
+  {
    "id": "vyno-master",
    "name": "Vyno Master",
    "kind": "plugin",
    "about": "Builds a custom master to a loudness target or a reference track.",
    "added": "2026-12-27T05:34:08Z",
-   "updated": "2026-12-27T05:34:08Z",
-   "release": "btc-plugin-pack-1",
+   "updated": "2026-12-28T22:31:20Z",
+   "release": "vyno-everything",
    "version": "1.0.0",
    "picture": "https://abmreal1.github.io/btc-plugins/img/Vyno-Master.jpg",
    "mac": {
-    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/vyno-master-mac-bce2ee95edcb.zip",
-    "size": 6960181,
-    "sha256": "cb4d62e8d97c53e7d647b6f76de54cef69ad7a1220140556bb5182955e421fb2",
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/vyno-master-mac-a136eb2cb278.zip",
+    "size": 17892772,
+    "sha256": "fc8695394877a3d952def8f94eab1430f300d04062646609582d6b6e5a228789",
     "files": [
+     {
+      "folder": "Applications",
+      "name": "Vyno Master.app",
+      "tree": "585864a26d2a1d6d41570304d86463abc3bd35993da3e302bf9044474e7adb2d"
+     },
      {
       "folder": "Components",
       "name": "Vyno Master.component",
-      "tree": "5987c30761abf1742726bda784ed733f96499c57857f71e4e6d7444affdc46fd"
+      "tree": "d029362294b4ada863c981580acad39c27e3bf1834a81e05e1e61cf4465bb456"
      },
      {
       "folder": "VST3",
       "name": "Vyno Master.vst3",
-      "tree": "3ba90a63f288d81d1817e6f0156730bdedbb810a8530dcaacc355d1e4e6f4794"
+      "tree": "5cc83ffa1e2d91185de1c91d5b933b0bc141f75b4c7cc6b2c56534c05b4e82e5"
      }
     ],
     "arch": [
+     "x86_64",
      "arm64"
     ]
    },
@@ -938,32 +1048,82 @@
    }
   },
   {
+   "id": "vyno-master-2",
+   "name": "Vyno Master 2",
+   "kind": "plugin",
+   "about": "AI mastering with eight modules, loudness targets and reference matching.",
+   "added": "2026-12-28T22:31:20Z",
+   "updated": "2026-12-28T22:31:20Z",
+   "release": "vyno-everything",
+   "version": "1.0.1",
+   "picture": "https://abmreal1.github.io/btc-plugins/img/Vyno-Master-2.jpg",
+   "mac": {
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/vyno-master-2-mac-d5945e9f4614.zip",
+    "size": 17793947,
+    "sha256": "83d2545c060cfda5f5403cd4c97cd464bb6856535d457a3b851c01a972373c13",
+    "files": [
+     {
+      "folder": "Applications",
+      "name": "Vyno Master 2.app",
+      "tree": "a5684a458cccb9204e51c282ea600dbdb0f8796ff46057ce3e00856d8c0ac9a1"
+     },
+     {
+      "folder": "Components",
+      "name": "Vyno Master 2.component",
+      "tree": "9c3c63716751197f4d4911b32f57f16fdc3e71d31d6dd241e1907bffda9b602d"
+     },
+     {
+      "folder": "VST3",
+      "name": "Vyno Master 2.vst3",
+      "tree": "2cc454191dd6426c8cf04d23e782d8e8084eb33728494a6b889a5bc6e839e068"
+     }
+    ],
+    "arch": [
+     "x86_64",
+     "arm64"
+    ]
+   },
+   "win": {
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/vyno-master-2-win-bb52e0a672fc.zip",
+    "size": 4200320,
+    "sha256": "9b5a708a2b90e6b4f212a3cc4b0fe197c6137d65ee628114fca8741efc9912a8",
+    "files": [
+     {
+      "folder": "VST3",
+      "name": "Vyno Master 2.vst3",
+      "tree": "cec579073ee083c1e3fce983517581d9bddf2a3bfcb2617409f2a3a38995fc89"
+     }
+    ]
+   }
+  },
+  {
    "id": "vyno-mix-assistant",
    "name": "Vyno Mix Assistant",
    "kind": "plugin",
    "about": "Hears your whole mix and suggests changes for the style you pick.",
    "added": "2026-12-27T05:34:08Z",
-   "updated": "2026-12-27T05:34:08Z",
-   "release": "btc-plugin-pack-1",
+   "updated": "2026-12-28T22:31:20Z",
+   "release": "vyno-everything",
    "version": "1.0.0",
    "picture": "https://abmreal1.github.io/btc-plugins/img/Vyno-Mix-Assistant.jpg",
    "mac": {
-    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/vyno-mix-assistant-mac-2c42533183ad.zip",
-    "size": 7053739,
-    "sha256": "41f609693cabee58d33d31ae0b97bf8f2116022ab503966ab24beeec569d9cf7",
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/vyno-mix-assistant-mac-0a8fe2516332.zip",
+    "size": 12123202,
+    "sha256": "49c3a98cd9f220c0d616ffcea7cd70dc031335f675b7156bc9cb0946032233b2",
     "files": [
      {
       "folder": "Components",
       "name": "Vyno Mix Assistant.component",
-      "tree": "39e061b0fe670c54ea279b21b0dc4f1d177b02b6050fd71d5c9594636d853295"
+      "tree": "220a82a0434ef2d7c5a05d5410d822d384000a88e844959268800e5bd7d0e599"
      },
      {
       "folder": "VST3",
       "name": "Vyno Mix Assistant.vst3",
-      "tree": "319ad42e2976235a91ecc5a7e530b10a8285d1d7ee86ec6948b43065e016534e"
+      "tree": "ee6a4958b032822742c9be0067653114ffbc248fc1ea932ce64dd3791eaf5c5c"
      }
     ],
     "arch": [
+     "x86_64",
      "arm64"
     ]
    },
@@ -986,27 +1146,28 @@
    "kind": "plugin",
    "about": "One small plugin that carries out what the Mix Assistant sends.",
    "added": "2026-12-27T05:34:08Z",
-   "updated": "2026-12-27T05:34:08Z",
-   "release": "btc-plugin-pack-1",
+   "updated": "2026-12-28T22:31:20Z",
+   "release": "vyno-everything",
    "version": "1.0.0",
    "picture": "https://abmreal1.github.io/btc-plugins/img/Vyno-Track.jpg",
    "mac": {
-    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/vyno-track-mac-ed1d913796f0.zip",
-    "size": 5681973,
-    "sha256": "a6d474946f90953bc30f761e4e91438b3da1203fd37c384f7440b36232c94d14",
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/vyno-track-mac-5988edfda810.zip",
+    "size": 9623128,
+    "sha256": "0aeb658f6fa8738b636f966496d02fb7112fab8fd4c0178e29a280e946df339d",
     "files": [
      {
       "folder": "Components",
       "name": "Vyno Track.component",
-      "tree": "832867029f20f70ed819963fb563a2c8bc7e1848d6f02665710038e63ebd8778"
+      "tree": "a897914093297f7f024898b421ad2b643d92898b07591a113c3e50fd573f5300"
      },
      {
       "folder": "VST3",
       "name": "Vyno Track.vst3",
-      "tree": "ab5a7aafbe5283b3f5c5f9572f3ad89b8ab3ba6a8c4a99c31e40dfc8103c0d0e"
+      "tree": "0aeb661ea695a25f311870a99f689d671057690af05b291a348110aa515c82c6"
      }
     ],
     "arch": [
+     "x86_64",
      "arm64"
     ]
    },
@@ -1024,32 +1185,75 @@
    }
   },
   {
+   "id": "vynolink-pro",
+   "name": "VynoLink Pro",
+   "kind": "plugin",
+   "about": "Work on music together with project codes, voice, stems, live recording and screen sharing.",
+   "added": "2026-12-28T22:31:20Z",
+   "updated": "2026-12-28T22:31:20Z",
+   "release": "vyno-everything",
+   "version": "0.2.0",
+   "picture": null,
+   "mac": {
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/vynolink-pro-mac-2ff67c894cab.zip",
+    "size": 65560350,
+    "sha256": "5be0e1a18bfc33e4270d5838a02586344a0bdcad8ef4e55dff6b72ed50db8de8",
+    "files": [
+     {
+      "folder": "Applications",
+      "name": "VynoLink Pro.app",
+      "tree": "c30f495a3f777fc3097e6b8d1704f621d38a7dbf383b1e6c2269c69d5a322fc4"
+     },
+     {
+      "folder": "Components",
+      "name": "VynoLink Pro.component",
+      "tree": "709b9d3fb51cbc1133199430c92290a1efdb7ca20b61602f3c91279b149821f8"
+     },
+     {
+      "folder": "VST3",
+      "name": "VynoLink Pro.vst3",
+      "tree": "f5a9c14802b203f37f824da6ae88a006059475061db90c7ea98a205b1455963c"
+     }
+    ],
+    "arch": [
+     "x86_64",
+     "arm64"
+    ]
+   }
+  },
+  {
    "id": "vynos-convert",
    "name": "Vynos Convert",
    "kind": "plugin",
    "about": "Turns FL Studio presets and projects into presets for these plugins.",
    "added": "2026-12-27T05:34:08Z",
-   "updated": "2026-12-27T05:34:08Z",
-   "release": "btc-plugin-pack-1",
+   "updated": "2026-12-28T22:31:20Z",
+   "release": "vyno-everything",
    "version": "1.0.0",
    "picture": "https://abmreal1.github.io/btc-plugins/img/Vynos-Convert.jpg",
    "mac": {
-    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/vynos-convert-mac-0f28b5a67d58.zip",
-    "size": 7023491,
-    "sha256": "7e43ccf118e889acac335828509e26b80347706822a251966567ba09c750a2ab",
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/vynos-convert-mac-4c07cb9c1b3e.zip",
+    "size": 18101220,
+    "sha256": "41f2a20540ffb2def126fe2be546b58d7ca27852ff093a204a435f3d047a039b",
     "files": [
+     {
+      "folder": "Applications",
+      "name": "Vynos Convert.app",
+      "tree": "4a5d642b44687d519ac925fe52470ee914705681d14b18cc781f80629958f546"
+     },
      {
       "folder": "Components",
       "name": "Vynos Convert.component",
-      "tree": "365caff8d618b5b9918f107c106a0d30d85f326280b5637328e325c4523f82d7"
+      "tree": "a4a82c04b0d29d40ab1d29020355d9448602b191a47d69e8d591c1b7b5f94dc4"
      },
      {
       "folder": "VST3",
       "name": "Vynos Convert.vst3",
-      "tree": "7a7497cb4588d268d09876bfb2adedae1fcfcb0801e2224d0000e463dec3809a"
+      "tree": "2ae37212208f7a7f41352dcc0d501effcffec65ca63f687dd1b5e7c76c5bbc8b"
      }
     ],
     "arch": [
+     "x86_64",
      "arm64"
     ]
    },
