@@ -1,0 +1,29 @@
+# Keeps catalog.json up to date. BTC Connect and the website both read it.
+name: Update the plugin list
+on:
+  release: { types: [published, edited, deleted, unpublished] }
+  schedule: [{ cron: '23 10 * * *' }]
+  push:
+    branches: [main, btc-connect]
+    paths: [tools/build_catalog.py, descriptions.json, .github/workflows/catalog.yml]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: catalog }
+jobs:
+  list:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ (github.event_name == ''push'' || github.event_name == ''workflow_dispatch'') && github.ref_name || ''main'' }}' }}' }
+      - run: python3 tools/build_catalog.py
+      - name: Save the list
+        run: |
+          git config user.name 'BTC Connect'
+          git config user.email 'actions@users.noreply.github.com'
+          git add catalog.json img
+          git diff --cached --quiet && { echo 'Nothing new'; exit 0; }
+          git commit -m 'Update the plugin list'
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1

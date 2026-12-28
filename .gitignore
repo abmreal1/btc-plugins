@@ -1,0 +1,6 @@
+connect/src-tauri/target
+connect/src-tauri/gen
+connect/src-tauri/icons
+connect/out
+__pycache__
+.DS_Store
