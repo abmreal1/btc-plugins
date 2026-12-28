@@ -25,4 +25,6 @@ Use the same name again to ship an update. The owner can also publish by hand on
 - `tools/build_catalog.py` opens every published release and writes `catalog.json`. Never edit `catalog.json` by hand.
 - `descriptions.json` holds descriptions for plugins that came in a pack. In a new pack, put `Name: description` lines in the release text.
 - `connect/` is the app (Tauri). `connect-app.yml` builds it, tests it with the real plugins, and publishes it from `main`. Raise the version in both `connect/src-tauri/tauri.conf.json` and `Cargo.toml` to announce an update.
-- The releases `btc-connect` and `btc-connect-files` belong to the app. Don't delete them.
+- `singles.yml` runs after the list changes. It turns every plugin in `catalog.json` that has no release of its own into `<Name>-Mac.pkg` and `<Name>-Windows-Setup.exe` in the `btc-connect-installers` release. The Download buttons on the site's plugin cards use them.
+- `vyno-everything` is the big installer at the top of the page. The page takes the newest files from that release.
+- The releases `btc-connect`, `btc-connect-files` and `btc-connect-installers` are made for the app and the site. Don't delete them.

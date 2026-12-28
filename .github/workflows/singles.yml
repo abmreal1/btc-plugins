@@ -1,0 +1,28 @@
+# After the plugin list changes, makes an installer for each plugin that is new or different. The site's Download buttons use them.
+name: Make an installer for each plugin
+on:
+  workflow_run: { workflows: [Update the plugin list], types: [completed], branches: [main] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: singles }
+jobs:
+  place:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+    steps:
+      - run: gh release view btc-connect-installers >/dev/null 2>&1 || gh release create btc-connect-installers --target main --prerelease --latest=false -t 'Single installers' -n "Made automatically, one for each plugin. The website's Download buttons use them."
+  make:
+    needs: place
+    strategy:
+      fail-fast: false
+      matrix: { include: [{ os: macos-latest, system: mac }, { os: windows-latest, system: win }] }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python tools/singles.py ${{ matrix.system }}

@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 REPO = os.environ.get('GH_REPO', 'abmreal1/btc-plugins')
-FILES_TAG, APP_TAG = 'btc-connect-files', 'btc-connect'
+FILES_TAG, APP_TAG, SINGLES_TAG = 'btc-connect-files', 'btc-connect', 'btc-connect-installers'
 SITE = 'https://abmreal1.github.io/btc-plugins/'
 ROOT = Path(__file__).resolve().parent.parent
 FOLDERS = {'.vst3': 'VST3', '.component': 'Components', '.app': 'Applications'}
@@ -203,7 +203,7 @@ def main():
 
     rels = api('releases?per_page=100')
     app_rel = next((r for r in rels if r['tag_name'] == APP_TAG and not r['draft']), None)
-    rels = sorted((r for r in rels if not r['draft'] and r['tag_name'] not in (FILES_TAG, APP_TAG)), key=fresh)
+    rels = sorted((r for r in rels if not r['draft'] and r['tag_name'] not in (FILES_TAG, APP_TAG, SINGLES_TAG)), key=fresh)
     items = {}
     for r in rels:
         names = {a['name'].lower(): a for a in r['assets']}
@@ -225,9 +225,9 @@ def main():
             for b in found: groups.setdefault(slug(b.stem), {'name': b.stem}).setdefault(system, []).append(b)
         # A Windows app is a plain installer, with no VST3 folder to take apart.
         if setup and not any('win' in g for g in groups.values()):
-            only_app = [g for g in groups.values() if all(b.suffix == '.app' for b in g.get('mac', []))]
             name = r['name'] or r['tag_name']
-            g = only_app[0] if len(only_app) == 1 and len(groups) == 1 else (groups.setdefault(slug(name), {'name': name}) if not groups else None)
+            # One thing in the release (an app, or an app with its plugin): the installer is its Windows version.
+            g = next(iter(groups.values())) if len(groups) == 1 else (groups.setdefault(slug(name), {'name': name}) if not groups else None)
             if g is not None: g['setup'] = setup
             else: warn(f"{setup['name']} could not be matched to one app")
         lines = dict(re.findall(r'^[-*\s]*\**([^:\n*]{2,60}?)\**\s*:\s*(.+)$', (r['body'] or '').replace('\r', ''), re.M))
