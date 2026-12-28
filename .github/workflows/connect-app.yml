@@ -12,7 +12,7 @@ jobs:
   build:
     strategy:
       fail-fast: false
-      matrix: { os: [macos-latest, windows-latest] }
+      matrix: { os: [macos-latest, macos-15-intel, windows-latest] }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     defaults: { run: { shell: bash, working-directory: connect } }
@@ -76,7 +76,7 @@ jobs:
           fi
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ runner.os }}
+          name: ${{ matrix.os }}
           path: |
             connect/out
             connect/src-tauri/Cargo.lock
@@ -91,7 +91,7 @@ jobs:
         with: { path: got }
       - run: |
           v=$(jq -r .version connect/src-tauri/tauri.conf.json)
-          files=$(find got -name 'BTC-Connect-Mac.pkg' -o -name 'BTC-Connect-Windows-Setup.exe')
+          files=$(find got/macos-latest got/windows-latest -name 'BTC-Connect-Mac.pkg' -o -name 'BTC-Connect-Windows-Setup.exe')
           gh release view btc-connect >/dev/null 2>&1 || gh release create btc-connect --latest=false -t "BTC Connect $v" -n 'Installs every BTC plugin and app, and keeps them up to date.'
           gh release upload btc-connect $files --clobber
           gh release edit btc-connect -t "BTC Connect $v"

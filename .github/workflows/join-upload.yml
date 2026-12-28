@@ -53,3 +53,5 @@ jobs:
         run: gh api -X DELETE "repos/$GH_REPO/releases/$DRAFT_ID"
       - name: Start the Windows Setup.exe job
         run: gh workflow run windows-setup.yml -f tag="$TAG"
+      - name: Update the BTC Connect list
+        run: gh workflow run catalog.yml

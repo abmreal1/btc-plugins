@@ -28,7 +28,7 @@ jobs:
             $base = $z.BaseName; $name = ($base -replace '-Windows$','') -replace '-',' '
             Expand-Archive $z.FullName "x\$base"
             $vst = Get-ChildItem "x\$base" -Recurse -Directory -Filter VST3 | Select-Object -First 1
-            if (-not $vst) { throw "$base has no VST3 folder" }
+            if (-not $vst) { echo "$base has no VST3 folder, so there is nothing to do"; continue }
             $comps = @(); $files = @(); $i = 0
             foreach ($p in Get-ChildItem $vst.FullName -Directory -Filter *.vst3) {
               $i++

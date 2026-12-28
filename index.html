@@ -3,19 +3,25 @@
 <title>BTC Plugin Pack 1</title><meta name="description" content="25 free audio plugins for Mac and Windows, in one installer."><meta property="og:title" content="BTC Plugin Pack 1"><meta property="og:description" content="25 free audio plugins for Mac and Windows, in one installer.">
 <link rel="icon" href="img/CataTune.jpg"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="style.css"></head><body>
-<nav><div class="in"><a class="logo" href="./">BTC Plugins</a><a href="./#downloads">Downloads</a><a href="./#install">How to install</a><a href="./#plugins">Plugins</a><a href="upload.html">Upload</a></div></nav>
+<nav><div class="in"><a class="logo" href="./">BTC Plugins</a><a href="./#connect">BTC Connect</a><a href="./#downloads">Downloads</a><a href="./#install">How to install</a><a href="./#plugins">Plugins</a><a href="upload.html">Upload</a></div></nav>
 <header class="hero"><div class="in"><div><h1>BTC Plugin Pack 1</h1>
 <p>25 free plugins for vocals, beats and mastering. One installer puts them in your DAW.</p>
 <div class="btns"><a class="btn" id="mac" href="#downloads">Download for Mac<small>25 plugins, VST3 and AU, 130 MB</small></a>
 <a class="btn" id="win" href="#downloads">Download for Windows<small>24 plugins, VST3, 57 MB</small></a></div></div>
 <div class="pile"><img src="img/VYNO-BeatSuite.jpg" alt="VYNO BeatSuite"><img src="img/CataTune.jpg" alt="CataTune"><img src="img/Shxyvons-Fix.jpg" alt="Shxyvons Fix"><img src="img/Lullaby-Vocals.jpg" alt="Lullaby Vocals"></div></div></header>
-<main><section id="downloads"><div class="in"><h2>All downloads</h2><div id="packs"><p>Loading the list&hellip;</p></div></div></section>
+<main><section class="sky" id="connect"><div class="in join"><div><h2>BTC Connect</h2>
+<p>One app for every BTC plugin. Install them all or pick the ones you want, and new plugins and updates show up in the app when they come out.</p>
+<div class="btns"><a class="btn main" id="cmac" href="https://github.com/abmreal1/btc-plugins/releases/download/btc-connect/BTC-Connect-Mac.pkg">BTC Connect for Mac</a>
+<a class="btn main" id="cwin" href="https://github.com/abmreal1/btc-plugins/releases/download/btc-connect/BTC-Connect-Windows-Setup.exe">BTC Connect for Windows</a></div>
+<p class="note">Your computer will warn you the first time you open it. <a href="#install">How to install</a> shows what to click.</p></div>
+<img src="connect/window.png" width="1080" height="760" alt="The BTC Connect window, listing plugins with Install buttons"></div></section>
+<section id="downloads"><div class="in"><h2>All downloads</h2><div id="packs"><p>Loading the list&hellip;</p></div></div></section>
 <section class="sky" id="install"><div class="in"><h2>How to install</h2><div class="two">
 <div><h3>Mac</h3><ol><li>Close your DAW and open the file you downloaded.</li><li>Your Mac will say it can&rsquo;t check the file. Close that message, then go to <b>System Settings &gt; Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</li><li>Click through the installer. Choose <b>Customize</b> to pick plugins one by one.</li><li>Open your DAW and rescan plugins.</li></ol></div>
 <div><h3>Windows</h3><ol><li>Close your DAW and open the file you downloaded. If it&rsquo;s a zip, right-click it, choose <b>Extract All</b>, then open <b>Install.bat</b>.</li><li>If Windows shows a blue warning, click <b>More info</b>, then <b>Run anyway</b>.</li><li>Say yes when Windows asks for permission.</li><li>Open your DAW and rescan plugins.</li></ol></div></div>
 <p class="note">The warnings appear because these plugins don&rsquo;t have a paid Apple or Microsoft signature. In FL Studio, rescan from Options &gt; Manage plugins &gt; Find installed plugins.</p>
 <p class="note">Needs macOS 11 or 64-bit Windows 10, or newer. On an Intel Mac, the installer offers only the plugins that run there.</p></div></section>
-<section class="night" id="plugins"><div class="in"><h2>What&rsquo;s in Pack 1</h2><div class="grid">
+<section class="night" id="plugins"><div class="in"><h2>Every plugin</h2><div class="grid" id="cards">
 <article class="plug"><img loading="lazy" src="img/Alien-Chorus.jpg" alt="Alien Chorus plugin window"><h3>Alien Chorus</h3><p>Wide, moving chorus driven by three LFOs.</p><p class="on">Mac with Apple Silicon and Windows</p></article>
 <article class="plug"><img loading="lazy" src="img/Alien-Flange.jpg" alt="Alien Flange plugin window"><h3>Alien Flange</h3><p>Nine-voice flanger, from slow swirl to jet engine.</p><p class="on">Mac with Apple Silicon and Windows</p></article>
 <article class="plug"><img loading="lazy" src="img/Alien-Max.jpg" alt="Alien Max plugin window"><h3>Alien Max</h3><p>Three-band compressor with a master maximizer on the end.</p><p class="on">Mac with Apple Silicon and Windows</p></article>
@@ -48,6 +54,19 @@ const PACK = 'btc-plugin-pack-1';
 mac.href = `${GH}/releases/download/${PACK}/BTC-Plugin-Pack-1-Mac.pkg`;
 win.href = `${GH}/releases/download/${PACK}/BTC-Plugin-Pack-1-Windows.zip`;
 (/Windows/.test(navigator.userAgent) ? win : mac).classList.add('main');
+// Plugins and apps published after Pack 1 get a card of their own, from the same list BTC Connect reads.
+fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/main/catalog.json`).then(r => r.ok ? r.json() : Promise.reject()).then(c => {
+  const seen = new Set([...cards.querySelectorAll('h3')].map(h => slug(h.textContent)));
+  const extra = c.items.filter(i => !seen.has(i.id)).sort((a, b) => b.added.localeCompare(a.added));
+  cards.prepend(...extra.map(i => {
+    const chip = i.mac && i.mac.arch && !i.mac.arch.includes('x86_64') ? 'Mac with Apple Silicon' : 'Mac';
+    const a = el('article', { className: 'plug' });
+    a.append(i.picture ? el('img', { loading: 'lazy', src: i.picture, alt: `${i.name} window` }) : el('span', { className: 'blank', textContent: i.name[0] }),
+      el('h3', { textContent: i.name }), el('p', { textContent: i.about }),
+      el('p', { className: 'on', textContent: i.mac && i.win ? `${chip} and Windows` : i.mac ? `${chip} only` : 'Windows only' }));
+    return a;
+  }));
+}).catch(() => {});
 const kinds = [['mac', 'Mac'], ['win', 'Windows']];
 releases().then(list => {
   const first = list.find(r => r.tag_name === PACK);

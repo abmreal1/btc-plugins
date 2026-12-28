@@ -1,0 +1,38 @@
+# Publishes a finished plugin or app. Push a branch named inbox/<name> (made from main) holding:
+#   inbox/release.json   {"name": "Plugin Name", "about": "What it does."}
+#   inbox/files/         <Name>-Mac.pkg, <Name>-Windows.zip, and a <Name>.jpg or .png screenshot
+# Split any file over 90 MB into <file>.part00, <file>.part01 and so on.
+# The name also picks the release: using a name again replaces that release's files, which is how to ship an update.
+# Add "draft": true to try it out without anyone seeing it.
+name: Publish from inbox
+on:
+  push: { branches: ['inbox/**'] }
+permissions: { contents: write, actions: write }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}', BRANCH: '${{ github.ref_name }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish
+        run: |
+          set -euo pipefail
+          cd inbox
+          name=$(jq -er .name release.json); jq -r '.about // ""' release.json > /tmp/about
+          tag=$(printf %s "$name" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-|-$//g')
+          case "$tag" in ''|btc-connect*) echo "That name can't be used"; exit 1;; esac
+          for first in files/*.part00; do
+            [ -e "$first" ] || continue
+            whole="${first%.part00}"; cat "$whole".part[0-9][0-9] > "$whole"; rm "$whole".part[0-9][0-9]
+          done
+          ls -l files
+          if gh release view "$tag" >/dev/null 2>&1; then gh release edit "$tag" -t "$name" -F /tmp/about
+          else gh release create "$tag" --draft --target main -t "$name" -F /tmp/about; fi
+          gh release upload "$tag" files/* --clobber
+          if [ "$(jq -r '.draft // false' release.json)" = false ]; then
+            gh release edit "$tag" --draft=false
+            ls files/*-Windows.zip >/dev/null 2>&1 && gh workflow run windows-setup.yml -f tag="$tag"
+            gh workflow run catalog.yml
+          fi
+      - name: Clear the inbox
+        run: gh api -X DELETE "repos/$GH_REPO/git/refs/heads/$BRANCH"
