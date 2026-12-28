@@ -3,7 +3,7 @@
 
 Every published release is opened up. Each plugin or app inside is packed into its own
 zip in the "btc-connect-files" release, so people can download them one at a time.
-If a name is in more than one release, the newest release wins.
+If a name is in more than one release, the one with the newest files wins.
 """
 import glob, gzip, hashlib, io, json, lzma, os, plistlib, re, stat, struct, subprocess, sys, tempfile, urllib.parse, zipfile, zlib
 import xml.etree.ElementTree as ET
@@ -185,6 +185,10 @@ def picture(item, rel, only, work):
     pasted = re.search(r'https://github\.com/user-attachments/assets/[\w-]+', rel['body'] or '')
     return pasted[0] if only and pasted else None
 
+def fresh(r):
+    """When a release last got new plugin files, so updating an old release counts as new."""
+    return max([a['updated_at'] for a in r['assets'] if not a['name'].lower().endswith('.exe')] or [r['published_at']])
+
 def main():
     work = Path(tempfile.mkdtemp())
     if subprocess.run(['gh', 'release', 'view', FILES_TAG, '-R', REPO], capture_output=True).returncode:
@@ -199,7 +203,7 @@ def main():
 
     rels = api('releases?per_page=100')
     app_rel = next((r for r in rels if r['tag_name'] == APP_TAG and not r['draft']), None)
-    rels = sorted((r for r in rels if not r['draft'] and r['tag_name'] not in (FILES_TAG, APP_TAG)), key=lambda r: r['published_at'])
+    rels = sorted((r for r in rels if not r['draft'] and r['tag_name'] not in (FILES_TAG, APP_TAG)), key=fresh)
     items = {}
     for r in rels:
         names = {a['name'].lower(): a for a in r['assets']}
