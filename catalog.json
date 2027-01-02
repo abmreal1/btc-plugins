@@ -221,6 +221,50 @@
    }
   },
   {
+   "id": "double-pinch",
+   "name": "Double Pinch",
+   "kind": "plugin",
+   "about": "Turns one vocal take into up to five, with delay, detune and pan for each.",
+   "added": "2027-01-02T02:26:08Z",
+   "updated": "2027-01-02T02:26:08Z",
+   "release": "salt-and-pepper",
+   "version": "1.0.0",
+   "picture": "https://abmreal1.github.io/btc-plugins/img/Double-Pinch.jpg",
+   "mac": {
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/double-pinch-mac-819af10000c5.zip",
+    "size": 14426661,
+    "sha256": "afaeb8295fe0c7d23fb36903943691116020a910958dc20c649db77162d28533",
+    "files": [
+     {
+      "folder": "Components",
+      "name": "Double Pinch.component",
+      "tree": "42cba05b89f74568aa81d7f024023de9050beace057dc663b9918b7ec5d22c52"
+     },
+     {
+      "folder": "VST3",
+      "name": "Double Pinch.vst3",
+      "tree": "d6212f11b3a3419b0b8606eaf7ff0ab2103166561fedbe41039111e6755e3a07"
+     }
+    ],
+    "arch": [
+     "x86_64",
+     "arm64"
+    ]
+   },
+   "win": {
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/double-pinch-win-b67218a11215.zip",
+    "size": 3336752,
+    "sha256": "3fb64597779456e6ccc696b94183c609c88b6658d578ed795d54bc57aae5dfb2",
+    "files": [
+     {
+      "folder": "VST3",
+      "name": "Double Pinch.vst3",
+      "tree": "7798d3044ff7bde3558020ec109514330b597c44b98e77ce68ad3184701ae9a8"
+     }
+    ]
+   }
+  },
+  {
    "id": "kittykey",
    "name": "KittyKey",
    "kind": "plugin",
@@ -534,6 +578,50 @@
    }
   },
   {
+   "id": "pepper-crack",
+   "name": "Pepper Crack",
+   "kind": "plugin",
+   "about": "Adds new sparkle and bite to dull sounds, and lets you hear just what it adds.",
+   "added": "2027-01-02T02:26:08Z",
+   "updated": "2027-01-02T02:26:08Z",
+   "release": "salt-and-pepper",
+   "version": "1.0.0",
+   "picture": "https://abmreal1.github.io/btc-plugins/img/Pepper-Crack.jpg",
+   "mac": {
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/pepper-crack-mac-7980a793f6e9.zip",
+    "size": 14430602,
+    "sha256": "04f16d59cbd0707ece46b0b8e3a426b2b2970efd56688a4eddf9de04c5fbcb51",
+    "files": [
+     {
+      "folder": "Components",
+      "name": "Pepper Crack.component",
+      "tree": "b5aff76b7894847824c43da92a7036bfb17e19c6441f52e279c2b29c4113d38f"
+     },
+     {
+      "folder": "VST3",
+      "name": "Pepper Crack.vst3",
+      "tree": "b982aaf8474d0192f4552b6658af39e4fb52cfd21cd79d0826fb38765fe5c502"
+     }
+    ],
+    "arch": [
+     "x86_64",
+     "arm64"
+    ]
+   },
+   "win": {
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/pepper-crack-win-e4ba2231219a.zip",
+    "size": 3355246,
+    "sha256": "ee27be236f71c56c5f1504f21e6aced02fcdb8947c9efb7c0f0069b2dc8745ef",
+    "files": [
+     {
+      "folder": "VST3",
+      "name": "Pepper Crack.vst3",
+      "tree": "24c50a24f577f49b7e15b30d6b8e201f5cf988e47e36cfbecddd2a9975753865"
+     }
+    ]
+   }
+  },
+  {
    "id": "phantom-echo",
    "name": "Phantom Echo",
    "kind": "plugin",
@@ -754,6 +842,50 @@
    }
   },
   {
+   "id": "salt-shaker",
+   "name": "Salt Shaker",
+   "kind": "plugin",
+   "about": "One big knob that makes vocals, drums and beats louder and denser, in four flavours.",
+   "added": "2027-01-02T02:26:08Z",
+   "updated": "2027-01-02T02:26:08Z",
+   "release": "salt-and-pepper",
+   "version": "1.0.0",
+   "picture": "https://abmreal1.github.io/btc-plugins/img/Salt-Shaker.jpg",
+   "mac": {
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/salt-shaker-mac-8d9c8936ed31.zip",
+    "size": 14422351,
+    "sha256": "e3cbfc5cfec46446e83aa71bf8f2d5e1812f039dfc8a448793e409d80bcc1b60",
+    "files": [
+     {
+      "folder": "Components",
+      "name": "Salt Shaker.component",
+      "tree": "d0a01f8829b03542290803391764125b4798b903e9f22f6ecfb9692a941932a5"
+     },
+     {
+      "folder": "VST3",
+      "name": "Salt Shaker.vst3",
+      "tree": "34b3895ffc147e9538be39361733ba1b72a3983d820a8d249e4873855d7fd95d"
+     }
+    ],
+    "arch": [
+     "x86_64",
+     "arm64"
+    ]
+   },
+   "win": {
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/salt-shaker-win-cf8708103e7e.zip",
+    "size": 3351651,
+    "sha256": "1312e9b8b07d08165d5cda633234f0a4a47bea30ccb0b6ec2978efc498f274fa",
+    "files": [
+     {
+      "folder": "VST3",
+      "name": "Salt Shaker.vst3",
+      "tree": "03a645dce748c7e0c1b462e02625cb4a2062b53881c5aed5f116e6c62c3d9808"
+     }
+    ]
+   }
+  },
+  {
    "id": "shxyvons-fix",
    "name": "Shxyvons Fix",
    "kind": "plugin",
@@ -798,6 +930,50 @@
       "folder": "VST3",
       "name": "Shxyvons Fix.vst3",
       "tree": "fceaa9f04431477a9d5815c1892fb1de1079983847fe0cf386331d273b2d6ad6"
+     }
+    ]
+   }
+  },
+  {
+   "id": "slow-cure",
+   "name": "Slow Cure",
+   "kind": "plugin",
+   "about": "Smooth levelling compressor with a fast grab and a natural two-stage release.",
+   "added": "2027-01-02T02:26:08Z",
+   "updated": "2027-01-02T02:26:08Z",
+   "release": "salt-and-pepper",
+   "version": "1.0.0",
+   "picture": "https://abmreal1.github.io/btc-plugins/img/Slow-Cure.jpg",
+   "mac": {
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/slow-cure-mac-112f5a6581f5.zip",
+    "size": 14414081,
+    "sha256": "052822d210e1b2942319486b525b4fbf8c204e3c9b526ec4d960ff164b388636",
+    "files": [
+     {
+      "folder": "Components",
+      "name": "Slow Cure.component",
+      "tree": "8a808e7464642347422d9bec05e1b69ff899dfe55b8bd7f24cc9dba3e02fcdda"
+     },
+     {
+      "folder": "VST3",
+      "name": "Slow Cure.vst3",
+      "tree": "9fcffd1f6b5a25a3abd233a9b6e97dc280d838ba5eaf3ea86075ff65256b5c9b"
+     }
+    ],
+    "arch": [
+     "x86_64",
+     "arm64"
+    ]
+   },
+   "win": {
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/slow-cure-win-9fc289d23814.zip",
+    "size": 3351501,
+    "sha256": "25e132e12b12ce2856c53bc29e8062c1efb5b64534a19f6a6d2bc0f43dc30444",
+    "files": [
+     {
+      "folder": "VST3",
+      "name": "Slow Cure.vst3",
+      "tree": "7f01d5a816a50f5f58e709d50fbe882567e776bc6e38fab370ca8b73e91955c2"
      }
     ]
    }
