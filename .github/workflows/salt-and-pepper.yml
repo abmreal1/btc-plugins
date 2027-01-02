@@ -1,0 +1,77 @@
+# Builds and tests the plugins in salt-and-pepper/ on Mac and Windows. Makes the installers, but doesn't publish them.
+name: Build Salt and Pepper
+on:
+  push:
+    branches: [salt-and-pepper-source]
+    paths: ['salt-and-pepper/**', '.github/workflows/salt-and-pepper.yml']
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: 'sp-${{ github.ref }}', cancel-in-progress: true }
+env:
+  PLUGINS: SaltShaker DoublePinch PepperCrack SlowCure CrownOpto CrownG1 VynoSnap
+jobs:
+  mac:
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    defaults: { run: { working-directory: salt-and-pepper } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          x=/Applications/Xcode_16.2.app; [ -d $x ] && echo "DEVELOPER_DIR=$x/Contents/Developer" >> "$GITHUB_ENV"; ls -d /Applications/Xcode*
+      - run: cmake -B build -DCMAKE_BUILD_TYPE=Release "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=10.15 -DSP_TESTS=ON
+      - run: cmake --build build -j4
+      - name: Sound tests
+        run: |
+          bad=0; mkdir -p shots; for t in VynoSnap SaltShaker DoublePinch PepperCrack SlowCure CrownOpto CrownG1; do if build/test_${t}_artefacts/Release/test_$t "$PWD/shots" > shots/$t.log 2>&1; then echo "$t passed"; else echo "$t FAILED"; grep FAIL shots/$t.log || tail -20 shots/$t.log; bad=1; fi; done; exit $bad
+      - name: Make the installers
+        run: |
+          mkdir -p out
+          pack() { # file name, title, identifier, plugins...
+            file=$1; title=$2; id=$3; shift 3; r=$(mktemp -d); mkdir -p "$r/Library/Audio/Plug-Ins/VST3" "$r/Library/Audio/Plug-Ins/Components"
+            for t in "$@"; do cp -R build/${t}_artefacts/Release/VST3/*.vst3 "$r/Library/Audio/Plug-Ins/VST3/"; cp -R build/${t}_artefacts/Release/AU/*.component "$r/Library/Audio/Plug-Ins/Components/"; done
+            for b in "$r"/Library/Audio/Plug-Ins/*/*; do xattr -cr "$b"; codesign --force --deep -s - "$b"; codesign --verify --deep --strict "$b"; lipo "$b"/Contents/MacOS/* -verify_arch arm64 x86_64; done
+            pkgbuild --analyze --root "$r" parts.plist >/dev/null; n=$(plutil -convert json -o - parts.plist | python3 -c 'import json,sys;print(len(json.load(sys.stdin)))'); for i in $(seq 0 $((n-1))); do plutil -replace $i.BundleIsRelocatable -bool NO parts.plist; done
+            pkgbuild --root "$r" --component-plist parts.plist --identifier "$id" --version 1.0.0 --install-location / part.pkg >/dev/null
+            printf '<?xml version="1.0" encoding="utf-8"?>\n<installer-gui-script minSpecVersion="2"><title>%s</title><options customize="never" require-scripts="false" hostArchitectures="arm64,x86_64"/><domains enable_anywhere="false" enable_currentUserHome="false" enable_localSystem="true"/><volume-check><allowed-os-versions><os-version min="10.15"/></allowed-os-versions></volume-check><choices-outline><line choice="all"/></choices-outline><choice id="all" title="%s"><pkg-ref id="%s"/></choice><pkg-ref id="%s">part.pkg</pkg-ref></installer-gui-script>' "$title" "$title" "$id" "$id" > d.xml
+            productbuild --distribution d.xml --package-path . "out/$file-Mac.pkg" >/dev/null; }
+          pack Salt-and-Pepper "Salt and Pepper" ai.vyno.saltandpepper SaltShaker DoublePinch PepperCrack SlowCure
+          pack Crown-Compressors "Crown Compressors" ai.vyno.crown CrownOpto CrownG1
+          pack Vyno-Snap "Vyno Snap" ai.vyno.snap VynoSnap
+          ls -l out
+      - name: Install them
+        run: |
+          for p in out/*.pkg; do sudo installer -pkg "$p" -target /; done; ls /Library/Audio/Plug-Ins/VST3 /Library/Audio/Plug-Ins/Components; killall -9 AudioComponentRegistrar || true; sleep 5
+      - name: Apple's own Audio Unit check
+        run: |
+          bad=0; for c in $(sed -nE 's/^sp_plugin\([A-Za-z0-9]+ +"[^"]+" +([A-Za-z0-9]{4}) .*/\1/p' CMakeLists.txt); do if auval -v aufx "$c" Shxy > a.log 2>&1; then echo "$c passed"; else echo "$c FAILED"; tail -40 a.log; bad=1; fi; done; exit $bad
+      - name: pluginval
+        if: ${{ !cancelled() }}
+        run: |
+          curl -fsSL -o pv.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_macOS.zip && unzip -q pv.zip; bad=0
+          for n in "Salt Shaker" "Double Pinch" "Pepper Crack" "Slow Cure" "Crown Opto" "Crown G1" "Vyno Snap"; do if pluginval.app/Contents/MacOS/pluginval --strictness-level 8 --timeout-ms 90000 --validate "/Library/Audio/Plug-Ins/VST3/$n.vst3" > pv.log 2>&1; then echo "$n passed"; else echo "$n FAILED"; tail -40 pv.log; bad=1; fi; done; exit $bad
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with: { name: mac, path: "salt-and-pepper/out\nsalt-and-pepper/shots" }
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    defaults: { run: { shell: bash, working-directory: salt-and-pepper } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build -A x64 -DSP_TESTS=ON -DCMAKE_POLICY_DEFAULT_CMP0091=NEW "-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded"
+      - run: cmake --build build --config Release --parallel 4
+      - name: Sound tests
+        run: |
+          bad=0; mkdir -p shots; for t in VynoSnap SaltShaker DoublePinch PepperCrack SlowCure CrownOpto CrownG1; do if build/test_${t}_artefacts/Release/test_$t.exe shots > shots/$t.log 2>&1; then echo "$t passed"; else echo "$t FAILED"; grep FAIL shots/$t.log || tail -20 shots/$t.log; bad=1; fi; done; exit $bad
+      - name: pluginval
+        if: ${{ !cancelled() }}
+        run: |
+          curl -fsSL -o pv.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip && unzip -q pv.zip; bad=0
+          for t in $PLUGINS; do f=$(ls -d build/${t}_artefacts/Release/VST3/*.vst3); if ./pluginval.exe --strictness-level 8 --timeout-ms 90000 --validate "$(cygpath -w "$PWD/$f")" > pv.log 2>&1; then echo "$t passed"; else echo "$t FAILED"; tail -40 pv.log; bad=1; fi; done; exit $bad
+      - name: Zip them
+        run: |
+          mkdir -p out; pack() { file=$1; shift; rm -rf z; mkdir -p z/VST3; for t in "$@"; do cp -r build/${t}_artefacts/Release/VST3/*.vst3 z/VST3/; done; cp LICENSE z/; (cd z && 7z a -tzip "../out/$file-Windows.zip" . >/dev/null); }
+          pack Salt-and-Pepper SaltShaker DoublePinch PepperCrack SlowCure; pack Crown-Compressors CrownOpto CrownG1; pack Vyno-Snap VynoSnap; ls -l out
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with: { name: windows, path: "salt-and-pepper/out\nsalt-and-pepper/shots" }
