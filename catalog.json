@@ -221,6 +221,94 @@
    }
   },
   {
+   "id": "crown-g1",
+   "name": "Crown G1",
+   "kind": "plugin",
+   "about": "Compressor and expander with a curve you drag, plus sidechain and key filter.",
+   "added": "2027-01-02T03:04:32Z",
+   "updated": "2027-01-02T03:04:32Z",
+   "release": "crown-compressors",
+   "version": "1.0.0",
+   "picture": "https://abmreal1.github.io/btc-plugins/img/Crown-G1.jpg",
+   "mac": {
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/crown-g1-mac-62a3a2fe6dd4.zip",
+    "size": 14792296,
+    "sha256": "f07e89f911df993ddcc103af0928a7e567c3712d62b29d458fb9c276b21469e5",
+    "files": [
+     {
+      "folder": "Components",
+      "name": "Crown G1.component",
+      "tree": "abf61284be854ee11a0bc735536452b1767c4b0b39af45d76a7a24352edee97a"
+     },
+     {
+      "folder": "VST3",
+      "name": "Crown G1.vst3",
+      "tree": "f513d0e25751c0ff0c6822bbe04179a411c844466f500970145de70be79ae183"
+     }
+    ],
+    "arch": [
+     "x86_64",
+     "arm64"
+    ]
+   },
+   "win": {
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/crown-g1-win-c2587d2dc5b7.zip",
+    "size": 3421766,
+    "sha256": "abad9fc3a1dad6cb4a8a38696e792e7bda9b48af38fd9c86f941ed14a627136e",
+    "files": [
+     {
+      "folder": "VST3",
+      "name": "Crown G1.vst3",
+      "tree": "e70570bd0f226ce95d7b72877926ed864a589011b46b1caae6378787f152c8eb"
+     }
+    ]
+   }
+  },
+  {
+   "id": "crown-opto",
+   "name": "Crown Opto",
+   "kind": "plugin",
+   "about": "Warm tube-style leveller that holds a vocal still without squashing it.",
+   "added": "2027-01-02T03:04:32Z",
+   "updated": "2027-01-02T03:04:32Z",
+   "release": "crown-compressors",
+   "version": "1.0.0",
+   "picture": "https://abmreal1.github.io/btc-plugins/img/Crown-Opto.jpg",
+   "mac": {
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/crown-opto-mac-d3648988f35c.zip",
+    "size": 14773654,
+    "sha256": "cb23e344ae975335687c02f9f261f1cab534065c19f63a99f5e11973c670e8cc",
+    "files": [
+     {
+      "folder": "Components",
+      "name": "Crown Opto.component",
+      "tree": "afbbfe34b1db5293de1915e126fd20d9fca8f4d18270ee04f11fecfea9eba6f4"
+     },
+     {
+      "folder": "VST3",
+      "name": "Crown Opto.vst3",
+      "tree": "9fdd7845909a4ff4ac308dbba8cf5124db301b058dd07d77fe8f98c977d4f39a"
+     }
+    ],
+    "arch": [
+     "x86_64",
+     "arm64"
+    ]
+   },
+   "win": {
+    "url": "https://github.com/abmreal1/btc-plugins/releases/download/btc-connect-files/crown-opto-win-2c4da4853a3b.zip",
+    "size": 3442636,
+    "sha256": "a64621cddb76ad08477a5a7e3502553d53b0265b2e942c2a09dbb97c2ffa9fe7",
+    "files": [
+     {
+      "folder": "VST3",
+      "name": "Crown Opto.vst3",
+      "tree": "12dd34b9230c591755e9f3b2f2a918a33c8c8c842554d831b224ed43445a3133"
+     }
+    ]
+   }
+  },
+  {
    "id": "double-pinch",
    "name": "Double Pinch",
    "kind": "plugin",
