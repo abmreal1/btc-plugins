@@ -1,7 +1,16 @@
-{"run": 53233300651, "releases": [
- {"tag": "salt-and-pepper", "name": "Salt and Pepper", "file": "Salt-and-Pepper", "draft": false, "plugins": ["Salt-Shaker", "Double-Pinch", "Pepper-Crack", "Slow-Cure"],
-  "about": "Four plugins from S&P Audio, made by BTC Studios. Every one has Vyno.ai inside and links to the Vyno Mix Assistant.\n\nSalt Shaker: One big knob that makes vocals, drums and beats louder and denser, in four flavours.\n\nDouble Pinch: Turns one vocal take into up to five, with delay, detune and pan for each.\n\nPepper Crack: Adds new sparkle and bite to dull sounds, and lets you hear just what it adds.\n\nSlow Cure: Smooth levelling compressor with a fast grab and a natural two-stage release.\n\nOpen source under the GPLv3, in this repository's salt-and-pepper-source branch."},
- {"tag": "crown-compressors", "name": "Crown Compressors", "file": "Crown-Compressors", "draft": true, "plugins": ["Crown-Opto", "Crown-G1"],
-  "about": "Two Vyno.ai compressors made by BTC Studios.\n\nCrown Opto: Warm tube-style leveller that holds a vocal still without squashing it.\n\nCrown G1: Compressor and expander with a curve you drag, plus sidechain and key filter.\n\nOpen source under the GPLv3, in this repository's salt-and-pepper-source branch."},
- {"tag": "vyno-snap", "name": "Vyno Snap", "file": "Vyno-Snap", "draft": true, "plugins": ["Vyno-Snap"],
-  "about": "Drop a picture of any plugin's settings and get presets for the BTC plugins that do the same job.\n\nOpen source under the GPLv3, in this repository's salt-and-pepper-source branch."}]}
+{
+ "run": 53237738012,
+ "releases": [
+  {
+   "tag": "crown-compressors",
+   "name": "Crown Compressors",
+   "file": "Crown-Compressors",
+   "draft": false,
+   "plugins": [
+    "Crown-Opto",
+    "Crown-G1"
+   ],
+   "about": "Two Vyno.ai compressors made by BTC Studios, featuring Jalen Montford.\n\nCrown Opto: Warm tube-style leveller that holds a vocal still without squashing it.\n\nCrown G1: Compressor and expander with a curve you drag, plus sidechain and key filter.\n\nOpen source under the GPLv3, in this repository's salt-and-pepper-source branch."
+  }
+ ]
+}
