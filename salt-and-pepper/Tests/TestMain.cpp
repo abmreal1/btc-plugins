@@ -70,7 +70,7 @@ int main (int argc, char** argv)
       std::unique_ptr<juce::AudioProcessorEditor> e (p.createEditor()); auto* s = dynamic_cast<SuiteEditor*> (e.get()); if (view == 1) {
         p.runVyno(); s->toast.show (p.vynoText);
       }
-      const bool song = String (SHX_TARGET) == "SaltShaker"; Voice v (48000); v.level = .16f; Song sg (48000, 120); layout (p, 2, 48000, 256); p.linkClient.tick (p, p.title); for (int k = 0; k < 60; ++k) { auto b = song ? make (sg, 48000, 0.033) : make (v, 48000, 0.033); run (p, b); s->frame(); }
+      const bool song = String (SHX_TARGET) == "SaltShaker"; Voice v (48000); v.level = .16f; Song sg (48000, 120); layout (p, 2, 48000, 256); p.linkClient.tick (p, p.title); for (int c = 0; c < 2; ++c) { SuiteProcessor::take (p.inPeak, c); SuiteProcessor::take (p.outPeak, c); } for (int k = 0; k < 60; ++k) { auto b = song ? make (sg, 48000, 0.033) : make (v, 48000, 0.033); run (p, b); s->frame(); }
       s->setSize (s->W, s->H); auto img = s->createComponentSnapshot (s->getLocalBounds(), true, 1.0f); auto f = outDir.getChildFile (String (SHX_TARGET) + (view ? "_vyno" : "") + ".png"); f.deleteFile(); juce::FileOutputStream os (f); juce::PNGImageFormat().writeImageToStream (img, os); CHECK (f.getSize() > 10000, "editor renders to " << f.getFileName()); }
     std::cout << (fails ? "FAILED " : "PASSED ") << SHX_TARGET << " (" << fails << " failures)\n"; return fails;
 }

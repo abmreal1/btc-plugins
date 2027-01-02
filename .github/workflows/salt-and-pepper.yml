@@ -8,6 +8,7 @@ on:
 permissions: { contents: read }
 concurrency: { group: 'sp-${{ github.ref }}', cancel-in-progress: true }
 env:
+  MACOSX_DEPLOYMENT_TARGET: '10.15'   # also reaches the helper tool JUCE builds first
   PLUGINS: SaltShaker DoublePinch PepperCrack SlowCure CrownOpto CrownG1 VynoSnap
 jobs:
   mac:
@@ -58,7 +59,7 @@ jobs:
     defaults: { run: { shell: bash, working-directory: salt-and-pepper } }
     steps:
       - uses: actions/checkout@v4
-      - run: cmake -B build -A x64 -DSP_TESTS=ON -DCMAKE_POLICY_DEFAULT_CMP0091=NEW "-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded"
+      - run: cmake -B build -A x64 -T ClangCL -DSP_TESTS=ON -DCMAKE_POLICY_DEFAULT_CMP0091=NEW "-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded"
       - run: cmake --build build --config Release --parallel 4
       - name: Sound tests
         run: |
@@ -66,7 +67,7 @@ jobs:
       - name: pluginval
         if: ${{ !cancelled() }}
         run: |
-          curl -fsSL -o pv.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip && unzip -q pv.zip; bad=0
+          curl -fsSL -o pv.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip && 7z x -y pv.zip >/dev/null; ls pluginval*; bad=0
           for t in $PLUGINS; do f=$(ls -d build/${t}_artefacts/Release/VST3/*.vst3); if ./pluginval.exe --strictness-level 8 --timeout-ms 90000 --validate "$(cygpath -w "$PWD/$f")" > pv.log 2>&1; then echo "$t passed"; else echo "$t FAILED"; tail -40 pv.log; bad=1; fi; done; exit $bad
       - name: Zip them
         run: |
