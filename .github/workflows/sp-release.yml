@@ -1,0 +1,27 @@
+# Puts the tested installers from a "Build Salt and Pepper" run into releases, as sp-release/releases.json says. Same steps as "Publish from inbox".
+name: Release Salt and Pepper
+on:
+  push:
+    branches: [salt-and-pepper-source]
+    paths: ['sp-release/**']
+permissions: { contents: write, actions: write }
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          run=$(jq .run sp-release/releases.json); test "$(gh run view "$run" --json conclusion -q .conclusion)" = success
+          gh run download "$run" -n mac -D mac; gh run download "$run" -n windows -D windows; find mac windows -name '*.pkg' -o -name '*.zip' | xargs ls -l
+          live=no
+          for i in $(seq 0 $(($(jq '.releases|length' sp-release/releases.json) - 1))); do
+            r=$(jq -c ".releases[$i]" sp-release/releases.json); tag=$(jq -r .tag <<< "$r"); name=$(jq -r .name <<< "$r"); file=$(jq -r .file <<< "$r"); jq -r .about <<< "$r" > about; mkdir -p up; rm -f up/*
+            cp "$(find mac -name "$file-Mac.pkg")" "$(find windows -name "$file-Windows.zip")" up/; for p in $(jq -r '.plugins[]' <<< "$r"); do cp "sp-release/pictures/$p.jpg" up/; done
+            if gh release view "$tag" >/dev/null 2>&1; then gh release edit "$tag" -t "$name" -F about; else gh release create "$tag" --draft --target main -t "$name" -F about; fi
+            gh release upload "$tag" up/* --clobber
+            if [ "$(jq -r .draft <<< "$r")" = false ]; then gh release edit "$tag" --draft=false; live=yes; fi
+            gh workflow run windows-setup.yml --ref main -f tag="$tag"
+          done
+          [ $live = no ] || gh workflow run catalog.yml --ref main
