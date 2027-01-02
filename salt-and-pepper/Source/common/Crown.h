@@ -14,7 +14,7 @@ inline void hoop (Graphics& g, RF r, float a) { g.beginTransparencyLayer (a); au
 inline void picture (Graphics& g, RF r, const char* photo)
 {
     juce::Graphics::ScopedSaveState ss (g); Path c; c.addRoundedRectangle (r, 11); g.reduceClipRegion (c); g.setGradientFill ({ Colour (0xff1b1b1e), r.getX(), r.getY(), Colour (0xff070708), r.getRight(), r.getBottom(), false }); g.fillRect (r);
-    int z = 0; if (auto* d = BinaryData::getNamedResource (photo, z)) { g.setImageResamplingQuality (Graphics::highResamplingQuality); g.drawImage (art (d, z), r, juce::RectanglePlacement::fillDestination | juce::RectanglePlacement::xMid | juce::RectanglePlacement::yTop); return; }
+    int z = 0; if (auto* d = BinaryData::getNamedResource (photo, z)) { g.setImageResamplingQuality (Graphics::highResamplingQuality); g.drawImage (art (d, z), r, juce::RectanglePlacement::fillDestination | juce::RectanglePlacement::xMid | juce::RectanglePlacement::yTop); g.setGradientFill ({ juce::Colours::transparentBlack, 0, r.getBottom() - 46, juce::Colours::black.withAlpha (.85f), 0, r.getBottom() - 8, false }); g.fillRect (r.withTop (r.getBottom() - 46)); text (g, "Jalen Montford", r.withTop (r.getBottom() - 30).reduced (12, 0), sans (15), juce::Colours::white, Justification::centredRight); return; }
     splat (g, r.getX() + r.getWidth() * .3f, r.getY() + r.getHeight() * .32f, r.getWidth() * .6f, r.getHeight() * .36f, 9); mark (g, { r.getX() + r.getWidth() * .22f, r.getY() + r.getHeight() * .10f, r.getWidth() * .54f, r.getHeight() * .30f }, 9); ball (g, r.getX() + r.getWidth() * .54f, r.getBottom() - r.getHeight() * .18f, r.getWidth() * .37f); text (g, "Vyno.ai", { r.getX(), r.getBottom() - r.getHeight() * .27f, r.getWidth(), 48 }, script (34), juce::Colours::white);
 }
 }
